@@ -116,3 +116,24 @@ Caused by: ko1: Response code: 404
 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
 	at java.lang.Thread.run(Thread.java:1012)
 2027-01-01T10:29:43.308 I Player: State idle
+2027-01-01T10:36:16.426 I Cast: Session starting
+2027-01-01T10:36:19.160 I Cast: Session started on Chromecast
+2027-01-01T10:36:23.036 I Playlist: iptv-org np.m3u: 19 channels from cache in 10ms
+2027-01-01T10:36:55.894 I Cast: Capital TV HD (1080p): direct route
+2027-01-01T10:37:11.975 I Cast: Capital TV HD (1080p): playing, direct route
+2027-01-01T10:37:45.909 I Playlist: iptv-org movies.m3u: 734 channels from network in 453ms
+2027-01-01T10:37:46.127 I Playlist: free-tv playlist_zz_movies.m3u8: 26 channels from network in 670ms
+2027-01-01T10:37:56.248 I Playlist: free-tv playlist_zz_news_ar.m3u8: 9 channels from network in 63ms
+2027-01-01T10:37:56.285 I Playlist: free-tv playlist_zz_news_en.m3u8: 53 channels from network in 101ms
+2027-01-01T10:37:56.296 I Playlist: free-tv playlist_zz_news_es.m3u8: 6 channels from network in 111ms
+2027-01-01T10:37:56.559 I Playlist: iptv-org news.m3u: 1072 channels from network in 375ms
+2027-01-01T10:38:21.731 I Cast: BBC News South Asia (720p): direct route
+2027-01-01T10:38:29.004 I Cast: BBC News South Asia (720p): playing, direct route
+2027-01-01T10:39:07.773 I Cast: BBC News North America (1080p): direct route
+2027-01-01T10:39:32.802 W Cast: BBC News North America (1080p): the TV did not start playing in time
+2027-01-01T10:39:32.803 I Cast: BBC News North America (1080p): trying again through the phone
+2027-01-01T10:39:32.819 I Relay: Relay listening on port 37651
+2027-01-01T10:39:32.837 I Cast: BBC News North America (1080p): relay route
+2027-01-01T10:39:33.163 I Relay: Relay GET 200 23.237.104.106 256 bytes 128ms
+2027-01-01T10:39:33.310 I Relay: Relay GET 200 23.237.104.106 571 bytes 61ms
+2027-01-01T10:39:33.427 W Cast: BBC News North America (1080p): Unplayable
