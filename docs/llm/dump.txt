@@ -1,4 +1,4 @@
-# freetv export 2027-01-01T15:09:54Z
+# freetv export 2027-01-01T15:34:10Z
 # Full text of source, config and docs. Artwork, translations and binary files: path only.
 
 ## File Tree (git-tracked)
@@ -204,12 +204,18 @@ docs/
     settings.png
   llm/
     dump.txt
+    freetv-log.txt
     terminal.md
     vendor/
       claude/
         1.md
+        2.md
+        files/
+          deleted-files.txt
+          freetv-rewrite.patch
       gemini/
         1.md
+        2.md
 export.sh
 gradle.properties
 gradle/
