@@ -1,51 +1,23 @@
-# Android Studio / IntelliJ local project files
-.idea/
-*.iml
-
-# Gradle and Kotlin caches
-.gradle/
-.kotlin/
-
-# Generated build outputs
-build/
-out/
-.externalNativeBuild/
-.cxx/
-captures/
-*.apk
-*.aab
-
-# Local Android SDK configuration
-local.properties
-
-# OS metadata
 .DS_Store
-Thumbs.db
-
-*.apk
+.cxx/
+.externalNativeBuild/
+.gradle/
+.idea/
+.kotlin/
 *.aab
 *.aar
 *.ap_
+*.apk
 *.dex
-.gradle/
-.kotlin/
-/build/
-/app/build/
-/build-logic/build/
-/build-logic/.gradle/
-/build-logic/.kotlin/
-.idea/
 *.iml
-captures/
-.externalNativeBuild/
-.cxx/
-.DS_Store
-Thumbs.db
 *.jks
 *.keystore
-release.keystore
-release.keystore.base64
+Thumbs.db
+build/
+captures/
 keystore.properties
 local.properties
-password.sh
+out/
 password.log
+password.sh
+release.keystore.base64

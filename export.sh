@@ -1,9 +1,16 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-readonly PROJECT="terlingua-android"
-readonly CONTENT_PREFIX="content/"
-readonly SKIP_GLOBS=("docs/*")
+readonly PROJECT="freetv"
+readonly SKIP_GLOBS=("docs/llm/*")
+readonly BULK_GLOBS=(
+    "app/schemas/*"
+    "app/src/main/res/drawable/*"
+    "app/src/main/res/values-*"
+    "gradlew"
+    "gradlew.bat"
+    "LICENSE"
+)
 FULL=0
 
 usage() {
@@ -12,20 +19,22 @@ Usage: bash export.sh [-o FILE] [-f] [-- PATHSPEC...]
 
 Writes an LLM context dump of the repository (default: docs/llm/dump.txt).
 
-  File Tree                all git-tracked files (including ${CONTENT_PREFIX})
-  Source, config, docs     full text (excluding docs/ and ${CONTENT_PREFIX})
-  ${CONTENT_PREFIX}                 file tree only (excluded from dump text)
-  Binary files             path only
+  File tree            all git-tracked files
+  Source and docs      full text
+  Artwork, translations, database schemas, wrapper scripts and license
+                       path only, unless --full is given
+  docs/llm/            file tree only
+  Binary files         path only
 
   -o, --output FILE   write to FILE
-  -f, --full          include text files inside ${CONTENT_PREFIX} too
+  -f, --full          include the text of artwork, translations and the other bulk files
   -h, --help          show this help
 
 PATHSPECs are passed to git ls-files to narrow the export:
 
-  bash export.sh -- app build-logic .github
+  bash export.sh -- app relay .github
   bash export.sh -- ':!*Test*'
-  bash export.sh -f -o /tmp/book.txt -- content/books/my-book
+  bash export.sh -f -o /tmp/icons.txt -- app/src/main/res/drawable
 USAGE
 }
 
@@ -46,10 +55,10 @@ classify() {
     local path="$1"
     if [[ "$path" == "$OUTPUT_REL" ]] || matches_any "$path" "${SKIP_GLOBS[@]}"; then
         echo skip
-    elif [[ "$path" == "$CONTENT_PREFIX"* ]] && (( ! FULL )); then
-        echo content
+    elif (( ! FULL )) && matches_any "$path" "${BULK_GLOBS[@]}"; then
+        echo listed
     elif ! is_text "$path"; then
-        echo binary
+        echo listed
     else
         echo full
     fi
@@ -84,9 +93,9 @@ emit_file() {
 write_dump() {
     echo "# ${PROJECT} export $(date -u '+%Y-%m-%dT%H:%M:%SZ')"
     if (( FULL )); then
-        echo "# Full text of source, config, docs and content text files. Binary files: path only."
+        echo "# Full text of every text file outside docs/llm. Binary files: path only."
     else
-        echo "# Full text of source, config and README. Content files: file tree only. Binary files: path only."
+        echo "# Full text of source, config and docs. Artwork, translations and binary files: path only."
     fi
     echo
 
@@ -120,7 +129,7 @@ report() {
     {
         echo "Wrote ${OUTPUT}: ${bytes} bytes, ~$((bytes / 4)) tokens"
         echo "  git-tracked files in tree: ${#TRACKED_FILES[@]}"
-        echo "  exported text files: ${#TEXT_FILES[@]}, content files (tree only): ${CONTENT_COUNT}, path only: ${#LISTED_FILES[@]}"
+        echo "  exported text files: ${#TEXT_FILES[@]}, path only: ${#LISTED_FILES[@]}"
         if (( ${#TEXT_FILES[@]} )); then
             echo "  largest exported:"
             local path
@@ -151,7 +160,6 @@ main() {
     TRACKED_FILES=()
     TEXT_FILES=()
     LISTED_FILES=()
-    CONTENT_COUNT=0
 
     while IFS= read -r path; do
         [[ -n "$path" ]] || continue
@@ -163,8 +171,7 @@ main() {
         kind="$(classify "$path")"
         case "$kind" in
             skip) ;;
-            content) ((CONTENT_COUNT += 1)) ;;
-            binary) LISTED_FILES+=("$path") ;;
+            listed) LISTED_FILES+=("$path") ;;
             full) TEXT_FILES+=("$path") ;;
         esac
     done < <(git ls-files --cached --others --exclude-standard -- "${pathspecs[@]}" | LC_ALL=C sort -u)

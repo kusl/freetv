@@ -1,26 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.FreeTV" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <item name="colorPrimary">@color/primary</item>
-        <item name="selectionLanguageTile">@color/language_tile</item>
-        <item name="selectionLanguageInk">@color/language_ink</item>
-        <item name="selectionRegionLand">@color/region_land</item>
-        <item name="selectionRegionHighlight">@color/region_highlight</item>
-    </style>
-
-    <style name="ChannelActionButton" parent="Widget.AppCompat.Button.Borderless">
-        <item name="android:layout_width">0dp</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:minWidth">0dp</item>
-        <item name="android:paddingStart">2dp</item>
-        <item name="android:paddingEnd">2dp</item>
-        <item name="android:letterSpacing">0</item>
-        <item name="android:maxLines">1</item>
-        <item name="android:ellipsize">end</item>
-        <item name="android:textAllCaps">false</item>
-        <item name="android:textColor">@color/primary_text</item>
-        <item name="autoSizeTextType">uniform</item>
-        <item name="autoSizeMinTextSize">10sp</item>
-        <item name="autoSizeMaxTextSize">14sp</item>
-        <item name="autoSizeStepGranularity">1sp</item>
+    <style name="Theme.FreeTv" parent="android:Theme.DeviceDefault.DayNight">
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
     </style>
 </resources>
