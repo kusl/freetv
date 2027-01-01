@@ -48,6 +48,10 @@ class PlaybackService : MediaSessionService() {
             .setWakeMode(C.WAKE_MODE_NETWORK)
             .build()
         local.addAnalyticsListener(PlaybackLogger())
+        local.addAnalyticsListener(sessionLogger())
+        local.addListener(
+            PlaybackSupervisor(local, scope, container.connectivity.online, container.problem, container::recordResult),
+        )
         val player = QueuePlayer(if (container.castAvailable) castPlayer(local) else local, container.queue, ::open)
         val activity = PendingIntent.getActivity(
             this,
@@ -108,6 +112,7 @@ class PlaybackService : MediaSessionService() {
         }
         session = null
         scope.cancel()
+        container.problem.value = null
         super.onDestroy()
     }
 

@@ -46,6 +46,7 @@ fun FreeTvApp(
     fun open(channels: List<Channel>, channel: Channel) {
         val web = webPlaybackUrl(channel.url)
         if (web != null) {
+            container.recordRecent(channel)
             backStack.add(WebKey(channelLabel(channel.name).title, web))
         } else {
             container.playback.play(channels, channel)

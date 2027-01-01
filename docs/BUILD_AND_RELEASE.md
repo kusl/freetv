@@ -13,9 +13,13 @@ Versions of libraries and plugins are in `gradle/libs.versions.toml`. Kotlin war
 
 | File | Runs on | Does |
 | --- | --- | --- |
-| `check.yml` | Pull requests, and before each release | Tests and lint |
+| `check.yml` | Pull requests, and before each release | Tests for the data tools and the app, and lint |
 | `release.yml` | Every push to `master`, or by hand | Checks, then builds, signs, verifies and publishes an APK |
+| `catalog.yml` | Weekly, or by hand | Opens or updates a pull request when countries, languages, regions or categories change upstream |
+| `channels.yml` | Daily, or by hand | Publishes channel details to the `channel-data` branch |
 | `dependabot.yml` | Weekly | Opens one pull request for libraries and one for actions |
+
+[Automation](AUTOMATION.md) covers the two data workflows and the repository setting they need.
 
 Each release has the APK, its SHA-256 checksum and the compressed R8 mapping file. The notes name the commit and the fingerprint of the signing certificate.
 
@@ -59,4 +63,4 @@ To sign on your own machine, set `FREETV_KEYSTORE_FILE` to the path of the keyst
 
 ## Export for language models
 
-`export.sh` writes the repository as one text file to `docs/llm/dump.txt`. Translations and artwork are listed by path only, which keeps the file small enough to paste. `bash export.sh --help` shows the options.
+`export.sh` writes the repository as one text file to `docs/llm/dump.txt`. Translations, artwork and the catalog are listed by path only, which keeps the file small enough to paste. `bash export.sh --help` shows the options.

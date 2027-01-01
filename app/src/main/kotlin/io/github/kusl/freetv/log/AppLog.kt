@@ -38,8 +38,7 @@ object AppLog {
     }
 
     private fun record(level: Int, tag: String, message: String, error: Throwable?) {
-        val trace = error?.let { "\n" + it.stackTraceToString().trimEnd() }.orEmpty()
-        val text = redactUrls(message + trace)
+        val text = redactUrls(message + error?.let(::describeError).orEmpty())
         Log.println(level, "FreeTV/$tag", text)
         val time = LocalDateTime.now().truncatedTo(ChronoUnit.MILLIS)
         val letter = when (level) {

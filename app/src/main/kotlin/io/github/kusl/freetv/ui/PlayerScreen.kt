@@ -1,10 +1,12 @@
 package io.github.kusl.freetv.ui
 
+import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.graphics.Rect
 import android.media.AudioManager
+import android.provider.Settings
 import android.view.WindowManager
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -46,6 +48,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -74,6 +77,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.roundToIntRect
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.net.toUri
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.media3.common.C
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
@@ -81,11 +86,13 @@ import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
 import io.github.kusl.freetv.AppContainer
 import io.github.kusl.freetv.R
+import io.github.kusl.freetv.log.AppLog
 import io.github.kusl.freetv.playback.CastProblem
 import io.github.kusl.freetv.playback.CastRoute
 import io.github.kusl.freetv.playback.CastStatus
 import io.github.kusl.freetv.playback.LocalNetwork
 import io.github.kusl.freetv.playback.QueueState
+import io.github.kusl.freetv.playlist.Channel
 import io.github.kusl.freetv.playlist.channelLabel
 import kotlin.math.roundToInt
 import kotlin.time.Duration.Companion.milliseconds
@@ -101,7 +108,7 @@ private enum class VideoZoom(@DrawableRes val icon: Int, val resizeMode: Int) {
     Crop(R.drawable.ic_crop_landscape, AspectRatioFrameLayout.RESIZE_MODE_ZOOM),
 }
 
-private enum class PlayerDialog { Speed, Audio, Subtitles }
+private enum class PlayerDialog { Speed, Audio, Subtitles, Details }
 
 private class Level(@param:DrawableRes val icon: Int, val value: Float)
 
@@ -127,7 +134,8 @@ fun PlayerScreen(
         view.keepScreenOn = keepScreenOn
         onDispose { view.keepScreenOn = false }
     }
-    LocalNetworkAccess(channel.url, castStatus, retry = container.playback::reload)
+    val requestAccess = rememberLocalNetworkAccess(channel.url, castStatus, retry = container.playback::reload)
+    val playbackProblem by container.problem.collectAsStateWithLifecycle()
     var bounds by remember { mutableStateOf<Rect?>(null) }
     val pictureInPictureSource = bounds.takeIf { keepScreenOn && it?.isEmpty == false }
     DisposableEffect(pictureInPictureSource) {
@@ -142,7 +150,26 @@ fun PlayerScreen(
     var zoom by rememberSaveable { mutableStateOf(VideoZoom.Fit) }
     var dialog by rememberSaveable { mutableStateOf<PlayerDialog?>(null) }
     var interaction by remember { mutableIntStateOf(0) }
-    val problem = state.failed || (state.remote && castStatus.problem != null)
+    val reconnecting = state.failed && !state.remote && playbackProblem == null
+    val problemText = when {
+        state.remote && castStatus.problem != null -> castText(castStatus)
+        !state.failed || reconnecting -> null
+        else -> stringResource(playbackProblem?.text ?: R.string.NotStream)
+    }
+    val problem = problemText != null
+    val waiting = (state.buffering || reconnecting) && !problem
+    var slow by remember { mutableStateOf(false) }
+    LaunchedEffect(channel, waiting) {
+        slow = false
+        if (waiting) {
+            delay(8.seconds)
+            slow = true
+        }
+    }
+    LaunchedEffect(problem) { if (problem) locked = false }
+    val alternative by produceState<Channel?>(null, channel, problem) {
+        value = if (problem) container.alternatives.find(channel, queue.channels) else null
+    }
     val pinned = state.remote || problem || dialog != null || !state.playing
 
     LaunchedEffect(controls, interaction, pinned) {
@@ -152,15 +179,21 @@ fun PlayerScreen(
         }
     }
 
+    val focus = remember { FocusRequester() }
+    val visible = controls || (pinned && !locked)
+    LaunchedEffect(visible) { if (!visible) focus.requestFocus() }
+
     CompositionLocalProvider(LocalContentColor provides Color.White) {
         Box(
             Modifier
                 .fillMaxSize()
                 .background(Color.Black)
-                .playerKeys(controller, state, locked) {
+                .focusRequester(focus)
+                .playerKeys(controller, state, locked, visible) {
                     controls = true
                     interaction++
-                },
+                }
+                .focusable(),
         ) {
             if (!state.remote) {
                 VideoSurface(controller, zoom, onBounds = { bounds = it })
@@ -173,7 +206,10 @@ fun PlayerScreen(
             }
             if (pictureInPicture) return@Box
             if (state.remote) CastPanel(controller, state, queue, castStatus)
-            if (state.buffering && !problem) CircularProgressIndicator(Modifier.align(Alignment.Center), Color.White)
+            if (waiting) {
+                val note = if (reconnecting) R.string.reconnecting else R.string.slow_start.takeIf { slow }
+                WaitingPanel(note?.let { stringResource(it) })
+            }
             if (locked) {
                 if (controls) {
                     IconAction(
@@ -192,10 +228,11 @@ fun PlayerScreen(
                 TopControls(
                     title = channelLabel(channel.name).title,
                     castAvailable = container.castAvailable,
+                    live = state.live,
                     onBack = onBack,
                     onDialog = { dialog = it },
                 )
-                if (!problem) CenterControls(controller, state)
+                if (!problem) CenterControls(controller, state, waiting)
                 if (!state.remote) {
                     BottomControls(
                         controller = controller,
@@ -211,11 +248,18 @@ fun PlayerScreen(
                     )
                 }
             }
-            if (problem) {
+            if (problemText != null) {
                 ProblemPanel(
-                    text = if (state.failed) stringResource(R.string.NotStream) else castText(castStatus),
+                    text = problemText,
                     onRetry = container.playback::reload,
                     onNext = { controller?.seekToNext() },
+                    onAlternative = alternative?.let { other ->
+                        {
+                            container.alternatives.record(channel, playable = false)
+                            container.playback.switchTo(other)
+                        }
+                    },
+                    onAllowAccess = requestAccess,
                 )
             }
         }
@@ -225,21 +269,37 @@ fun PlayerScreen(
             PlayerDialog.Speed -> SpeedDialog(player) { dialog = null }
             PlayerDialog.Audio -> TrackDialog(player, state, C.TRACK_TYPE_AUDIO) { dialog = null }
             PlayerDialog.Subtitles -> TrackDialog(player, state, C.TRACK_TYPE_TEXT) { dialog = null }
+            PlayerDialog.Details -> ChannelDetailsSheet(container, channel, { dialog = null }, player = player)
             null -> Unit
         }
     }
 }
 
 @Composable
-private fun LocalNetworkAccess(url: String, status: CastStatus, retry: () -> Unit) {
+private fun rememberLocalNetworkAccess(url: String, status: CastStatus, retry: () -> Unit): (() -> Unit)? {
     val context = LocalContext.current
-    val permission = LocalNetwork.permission ?: return
-    val launcher = rememberLauncherForActivityResult(RequestPermission()) { granted -> if (granted) retry() }
+    val activity = LocalActivity.current
+    val permission = LocalNetwork.permission ?: return null
+    var refused by rememberSaveable { mutableStateOf(false) }
+    val launcher = rememberLauncherForActivityResult(RequestPermission()) { granted ->
+        AppLog.info("Cast", if (granted) "Local network access was granted" else "Local network access was refused")
+        refused = !granted && activity?.shouldShowRequestPermissionRationale(permission) != true
+        if (granted) retry()
+    }
     val needed = status.problem == CastProblem.PermissionNeeded || LocalNetwork.isLocal(url)
     var asked by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(needed) {
         if (needed && !asked && !LocalNetwork.isAllowed(context)) {
             asked = true
+            launcher.launch(permission)
+        }
+    }
+    if (!needed || LocalNetwork.isAllowed(context)) return null
+    return {
+        if (refused) {
+            val settings = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:${context.packageName}".toUri())
+            context.startActivity(settings)
+        } else {
             launcher.launch(permission)
         }
     }
@@ -352,13 +412,29 @@ private fun PlayerGestures(player: Player?, state: PlayerState, locked: Boolean,
     }
 }
 
+private val revealKeys = setOf(
+    Key.DirectionCenter,
+    Key.DirectionUp,
+    Key.DirectionDown,
+    Key.DirectionLeft,
+    Key.DirectionRight,
+    Key.Enter,
+    Key.Tab,
+)
+
 private fun Modifier.playerKeys(
     player: Player?,
     state: PlayerState,
     locked: Boolean,
+    visible: Boolean,
     onInteraction: () -> Unit,
 ): Modifier = onKeyEvent { event ->
-    if (event.type != KeyEventType.KeyDown || player == null || locked) return@onKeyEvent false
+    if (event.type != KeyEventType.KeyDown || player == null) return@onKeyEvent false
+    if (!visible && event.key in revealKeys) {
+        onInteraction()
+        return@onKeyEvent true
+    }
+    if (locked) return@onKeyEvent false
     when (event.key) {
         Key.Spacebar, Key.K -> if (state.playWhenReady) player.pause() else player.play()
         Key.PageUp, Key.ChannelUp -> player.seekToNext()
@@ -373,6 +449,7 @@ private fun Modifier.playerKeys(
 private fun BoxScope.TopControls(
     title: String,
     castAvailable: Boolean,
+    live: Boolean,
     onBack: () -> Unit,
     onDialog: (PlayerDialog) -> Unit,
 ) {
@@ -396,7 +473,8 @@ private fun BoxScope.TopControls(
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
-        IconAction(R.drawable.ic_speed, R.string.select_playback_speed, { onDialog(PlayerDialog.Speed) })
+        IconAction(R.drawable.ic_info, R.string.details, { onDialog(PlayerDialog.Details) })
+        if (!live) IconAction(R.drawable.ic_speed, R.string.select_playback_speed, { onDialog(PlayerDialog.Speed) })
         IconAction(R.drawable.ic_audio_track, R.string.select_audio_track, { onDialog(PlayerDialog.Audio) })
         IconAction(R.drawable.ic_subtitle_track, R.string.select_subtitle_track, { onDialog(PlayerDialog.Subtitles) })
         CastButton(castAvailable)
@@ -404,7 +482,7 @@ private fun BoxScope.TopControls(
 }
 
 @Composable
-private fun BoxScope.CenterControls(player: Player?, state: PlayerState) {
+private fun BoxScope.CenterControls(player: Player?, state: PlayerState, waiting: Boolean) {
     if (player == null) return
     Row(
         Modifier.align(Alignment.Center),
@@ -412,7 +490,7 @@ private fun BoxScope.CenterControls(player: Player?, state: PlayerState) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         IconAction(R.drawable.ic_skip_previous, R.string.previous_channel, player::seekToPrevious)
-        if (state.buffering) Spacer(Modifier.size(48.dp)) else PlayPauseAction(player, state)
+        if (waiting) Spacer(Modifier.size(48.dp)) else PlayPauseAction(player, state)
         IconAction(R.drawable.ic_skip_next, R.string.next_channel, player::seekToNext)
     }
 }
@@ -543,15 +621,38 @@ private fun BoxScope.CastPanel(player: Player?, state: PlayerState, queue: Queue
 }
 
 @Composable
-private fun BoxScope.ProblemPanel(text: String, onRetry: () -> Unit, onNext: () -> Unit) {
+private fun BoxScope.WaitingPanel(text: String?) {
+    CircularProgressIndicator(Modifier.align(Alignment.Center), Color.White)
+    text?.let {
+        Text(
+            it,
+            Modifier.align(Alignment.Center).padding(start = 32.dp, top = 112.dp, end = 32.dp),
+            style = MaterialTheme.typography.bodyLarge,
+            textAlign = TextAlign.Center,
+        )
+    }
+}
+
+@Composable
+private fun BoxScope.ProblemPanel(
+    text: String,
+    onRetry: () -> Unit,
+    onNext: () -> Unit,
+    onAlternative: (() -> Unit)?,
+    onAllowAccess: (() -> Unit)?,
+) {
     Column(
         Modifier.align(Alignment.Center).padding(32.dp).widthIn(max = 480.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Text(text, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+        when {
+            onAllowAccess != null -> Button(onAllowAccess) { Text(stringResource(R.string.allow_access)) }
+            onAlternative != null -> Button(onAlternative) { Text(stringResource(R.string.another_stream)) }
+        }
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            Button(onRetry) { Text(stringResource(R.string.retry)) }
+            OutlinedButton(onRetry) { Text(stringResource(R.string.retry), color = Color.White) }
             OutlinedButton(onNext) { Text(stringResource(R.string.next_channel), color = Color.White) }
         }
     }

@@ -26,6 +26,7 @@ class PlaybackConnection(
     private val mutable = MutableStateFlow<MediaController?>(null)
     val controller: StateFlow<MediaController?> = mutable
     private var connecting: Job? = null
+    private var opening: Job? = null
     private var resumeOnReturn = false
 
     fun connect() {
@@ -68,9 +69,15 @@ class PlaybackConnection(
         reload()
     }
 
+    fun switchTo(channel: Channel) {
+        queue.select(channel)
+        reload()
+    }
+
     fun reload() {
+        opening?.cancel()
         val channel = queue.state.value.current ?: return
-        scope.launch {
+        opening = scope.launch {
             controller.filterNotNull().first().run {
                 setMediaItem(channel.toMediaItem())
                 prepare()
@@ -80,6 +87,7 @@ class PlaybackConnection(
     }
 
     fun stop() {
+        opening?.cancel()
         controller.value?.run {
             stop()
             clearMediaItems()

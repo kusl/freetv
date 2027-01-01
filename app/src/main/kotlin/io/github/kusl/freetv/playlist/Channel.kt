@@ -12,4 +12,15 @@ data class Channel(
     val provider: String = "",
     val playlist: String = "",
     val categories: List<String> = emptyList(),
-)
+    val id: String = "",
+) {
+    val stationId: String get() = id.substringBefore('@')
+}
+
+internal val channelIdPattern = Regex("""[^\s@/]+\.[A-Za-z]{2}(@[^\s/]+)?""")
+
+internal fun Channel.isSameStation(other: Channel): Boolean = if (id.isNotEmpty() && other.id.isNotEmpty()) {
+    stationId.equals(other.stationId, ignoreCase = true)
+} else {
+    channelLabel(name).title.equals(channelLabel(other.name).title, ignoreCase = true)
+}

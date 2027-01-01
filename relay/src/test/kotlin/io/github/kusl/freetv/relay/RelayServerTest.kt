@@ -143,6 +143,16 @@ class RelayServerTest {
     }
 
     @Test
+    fun countsRequestsPerStreamAndRefusesInvalidAddresses() {
+        answer { MockResponse(body = "media") }
+        get(relay.open(upstream.url("/one.ts").toString(), emptyMap())).close()
+        assertEquals(1, relay.requestCount)
+        relay.open(upstream.url("/two.ts").toString(), emptyMap())
+        assertEquals(0, relay.requestCount)
+        assertThrows(IOException::class.java) { relay.open("not a link", emptyMap()) }
+    }
+
+    @Test
     fun neverLogsPathsOrTokens() {
         answer { MockResponse(body = "ok") }
         val entry = relay.open(upstream.url("/secret/a.ts?password=1").toString(), emptyMap())

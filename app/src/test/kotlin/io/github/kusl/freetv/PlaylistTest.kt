@@ -1,10 +1,10 @@
 package io.github.kusl.freetv
 
-import io.github.kusl.freetv.catalog.CatalogKind
 import io.github.kusl.freetv.playlist.Channel
 import io.github.kusl.freetv.playlist.M3uParser
 import io.github.kusl.freetv.playlist.channelLabel
-import io.github.kusl.freetv.playlist.playlistSources
+import io.github.kusl.freetv.playlist.countryCode
+import io.github.kusl.freetv.playlist.isSameStation
 import io.github.kusl.freetv.playlist.webPlaybackUrl
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -33,6 +33,7 @@ class PlaylistTest {
                     provider = "provider",
                     playlist = "list",
                     categories = listOf("News", "Sports"),
+                    id = "One.us",
                 ),
                 Channel("Bob's Channel", "http://example.com/two", provider = "provider", playlist = "list"),
             ),
@@ -95,14 +96,18 @@ class PlaylistTest {
     }
 
     @Test
-    fun choosesPlaylistsForEachCatalogEntry() {
-        val germany = playlistSources(requireNotNull(CatalogKind.Country.find("de")))
-        assertEquals(listOf("iptv-org", "free-tv", "kodinerds"), germany.map { it.provider })
-        assertEquals("https://iptv-org.github.io/iptv/countries/de.m3u", germany.first().url)
-        val news = playlistSources(requireNotNull(CatalogKind.Category.find("news")))
-        assertEquals(4, news.size)
-        CatalogKind.entries.forEach { kind ->
-            assertEquals(kind.items.size, kind.items.distinctBy { it.code }.size)
-        }
+    fun findsOtherStreamsOfTheSameStation() {
+        val first = Channel("Kantipur TV (1080p)", "https://example.com/1", id = "KantipurTV.np@HD")
+        assertTrue(first.isSameStation(Channel("Kantipur", "https://example.com/2", id = "KantipurTV.np@SD")))
+        assertFalse(first.isSameStation(Channel("Kantipur TV", "https://example.com/2", id = "Other.np")))
+        assertTrue(first.isSameStation(Channel("Kantipur TV (720p)", "https://example.com/2")))
+        assertEquals("np", first.countryCode)
+        assertNull(Channel("Plain", "https://example.com/1").countryCode)
+    }
+
+    @Test
+    fun ignoresIdsThatAreNotStations() {
+        val channel = M3uParser.parse("#EXTINF:-1 tvg-id=\"../x\",Name\nhttps://example.com/live").single()
+        assertEquals("", channel.id)
     }
 }

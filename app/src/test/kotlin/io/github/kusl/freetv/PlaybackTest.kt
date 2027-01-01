@@ -48,7 +48,11 @@ class PlaybackTest {
         override fun remember(url: String) = Unit
     }
 
-    private fun TestScope.router(alwaysRelay: Boolean = false, network: Boolean = true) = CastRouter(
+    private fun TestScope.router(
+        alwaysRelay: Boolean = false,
+        network: Boolean = true,
+        allowed: Boolean = true,
+    ) = CastRouter(
         context = ApplicationProvider.getApplicationContext<Context>(),
         client = OkHttpClient(),
         memory = memory,
@@ -59,6 +63,7 @@ class PlaybackTest {
         createRelay = {
             if (network) RelayServer(OkHttpClient(), InetAddress.getLoopbackAddress()) {} else null
         },
+        isRelayAllowed = { allowed },
     )
 
     private fun CastRouter.urlFor(channel: Channel) = toMediaQueueItem(channel.toMediaItem()).media?.contentUrl
@@ -110,6 +115,27 @@ class PlaybackTest {
         assertEquals(direct.url, router.urlFor(direct))
         assertEquals(CastProblem.NoLocalNetwork, status.value.problem)
         router.close()
+    }
+
+    @Test
+    fun asksForAccessToTheLocalNetwork() = runTest {
+        val router = router(alwaysRelay = true, allowed = false)
+        assertEquals(direct.url, router.urlFor(direct))
+        assertEquals(CastProblem.PermissionNeeded, status.value.problem)
+        router.close()
+    }
+
+    @Test
+    fun selectsAnAlternativeOutsideTheList() {
+        val opened = mutableListOf<Channel>()
+        val queue = PlaybackQueue(opened::add)
+        queue.set(listOf(direct, guarded), guarded)
+        queue.select(direct)
+        assertEquals(0, queue.state.value.index)
+        val other = Channel("Other", "https://example.com/other.m3u8")
+        queue.select(other)
+        assertEquals(listOf(other, guarded), queue.state.value.channels)
+        assertEquals(listOf(guarded, direct, other), opened)
     }
 
     @Test

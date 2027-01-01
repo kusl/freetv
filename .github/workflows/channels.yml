@@ -1,0 +1,49 @@
+name: Channel details
+
+on:
+  schedule:
+    - cron: '43 4 * * *'
+  push:
+    branches: [master]
+    paths: [tools/sync.py, .github/workflows/channels.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: channel-details
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      BRANCH: channel-data
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: master
+
+      - name: Build the files
+        run: python3 tools/sync.py channels "$RUNNER_TEMP/data" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish the files
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch --quiet --orphan "$BRANCH"
+          cp -R "$RUNNER_TEMP/data/channels" .
+          git add channels
+          git commit --quiet --message 'Update channel details'
+          if git fetch --quiet --depth 1 origin "$BRANCH" && git diff --quiet FETCH_HEAD HEAD; then
+            echo "Nothing changed upstream"
+            exit 0
+          fi
+          git push --quiet --force origin "$BRANCH"

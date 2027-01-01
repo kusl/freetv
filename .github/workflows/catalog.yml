@@ -1,0 +1,67 @@
+name: Catalog
+
+on:
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catalog
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      BRANCH: automation/catalog
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: master
+
+      - name: Read the upstream lists
+        run: |
+          python3 tools/sync.py catalog --summary "$RUNNER_TEMP/changes.md"
+          python3 -m unittest discover -s tools
+          cat "$RUNNER_TEMP/changes.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open or update the pull request
+        run: |
+          if git diff --quiet; then
+            echo "Nothing changed upstream"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch --create "$BRANCH"
+          git commit --quiet --all --message 'Update the channel catalog'
+          if git fetch --quiet --depth 1 origin "$BRANCH" && git diff --quiet FETCH_HEAD HEAD; then
+            echo "The branch is already up to date"
+          else
+            git push --force origin "$BRANCH"
+          fi
+          {
+            echo "Changes in the lists of iptv-org and Free-TV since the last update:"
+            echo
+            cat "$RUNNER_TEMP/changes.md"
+            echo
+            echo "Created by \`.github/workflows/catalog.yml\`. Select **Approve workflows to run** to start the checks. Merging publishes a release."
+          } > "$RUNNER_TEMP/body.md"
+          number="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')"
+          if [[ -n "$number" ]]; then
+            gh pr edit "$number" --body-file "$RUNNER_TEMP/body.md"
+          elif ! gh pr create --base master --head "$BRANCH" --title 'Update the channel catalog' --body-file "$RUNNER_TEMP/body.md"; then
+            echo "::error::Turn on 'Allow GitHub Actions to create and approve pull requests' in Settings, Actions, General"
+            exit 1
+          fi

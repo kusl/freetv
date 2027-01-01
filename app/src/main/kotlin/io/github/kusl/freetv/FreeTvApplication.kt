@@ -37,6 +37,7 @@ class FreeTvApplication : Application(), SingletonImageLoader.Factory {
             return false
         }
         Cast.getSingletonInstance(this).initialize()
+        AppLog.info("Cast", "Casting is available")
         return true
     }
 

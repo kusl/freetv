@@ -44,3 +44,30 @@ The rewrite started with a [plan from Gemini](llm/vendor/gemini/1.md). Each poin
 **No comments in source files.** Names and tests explain the code. Reasons are in `docs`.
 
 **Certificates.** Streams with invalid certificates fail. Accepting them would put every other connection at risk.
+
+## Second review
+
+After the first release, Gemini reviewed the code in a [second conversation](llm/vendor/gemini/2.md). Each claim was checked in the same way.
+
+| Claim | Result |
+| --- | --- |
+| Flags break in Turkish because `uppercase()` depends on the language | Wrong. `uppercase()` in Kotlin ignores the language of the device |
+| CSV import accepts addresses that are not valid, and the relay then crashes | Right. Import skips such rows, and the relay reports an error |
+| The relay counter can mix up two channels | Right. Each stream has its own counter |
+| Access to the local network cannot be granted after a refusal | Right. The player has a button for it |
+| A pending channel can open after playback was stopped | Right. It is canceled |
+| The player ignores the keyboard once the controls are hidden | Right. The player keeps the focus, and arrow keys show the controls |
+| Sharing can crash when no app can receive the log | Wrong. Android always shows the chooser. Opening a web link could fail, and that is handled |
+| The XML parser needs more protection | Not needed. Manifests with a document type are refused before parsing |
+| The relay should also listen on IPv6 | Left out. Receivers on home networks use IPv4 |
+| Checks run by themselves on pull requests from a workflow | Wrong. GitHub waits for a person to approve them |
+
+## Automation
+
+**Channels are not copied into the repository.** The app downloads playlists when they are opened, so new and repaired channels appear without a release. Pull requests for single channels would add work and help nobody. What did get old was the list of countries, languages and categories, and a workflow now takes care of that.
+
+**The workflow does not merge by itself.** Each merge publishes a release, and a person should see what changes.
+
+**Channel details are separate from the app.** They change every day and are about 5 MB. They live on a branch with a single commit, so the history does not grow, and the app reads only the countries it needs.
+
+**No test of every stream.** Streams that fail from a server of GitHub may work at home, and the other way around. The app remembers what failed on the device.

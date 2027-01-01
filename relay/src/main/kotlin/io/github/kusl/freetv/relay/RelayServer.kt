@@ -1,7 +1,7 @@
 package io.github.kusl.freetv.relay
 
 import okhttp3.HttpUrl
-import okhttp3.HttpUrl.Companion.toHttpUrl
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.OkHttpClient
 import okhttp3.Response
 import okio.BufferedSink
@@ -16,11 +16,12 @@ import java.net.InetAddress
 import java.net.ProtocolException
 import java.net.ServerSocket
 import java.net.Socket
+import java.net.SocketTimeoutException
 import java.security.MessageDigest
 import java.security.SecureRandom
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executors
-import java.util.concurrent.atomic.AtomicLong
+import java.util.concurrent.RejectedExecutionException
 
 class RelayServer(
     private val client: OkHttpClient,
@@ -32,13 +33,12 @@ class RelayServer(
     private val workers = Executors.newCachedThreadPool { task ->
         Thread(task, "relay").apply { isDaemon = true }
     }
-    private val served = AtomicLong()
     private val origin = "http://${address.urlHost()}:${socket.localPort}"
 
     @Volatile
     private var session: RelaySession? = null
 
-    val requestCount: Long get() = served.get()
+    val requestCount: Long get() = session?.requests?.get() ?: 0
 
     init {
         workers.execute(::accept)
@@ -47,25 +47,25 @@ class RelayServer(
 
     @Synchronized
     fun open(source: String, headers: Map<String, String>): String {
-        val url = source.toHttpUrl()
+        val url = source.toHttpUrlOrNull() ?: throw IOException("The stream address is not valid")
         session?.let { current ->
             if (current.source == url && current.headers == headers) return current.entryUrl
             current.close()
         }
         val token = ByteArray(TOKEN_BYTES).also(SecureRandom()::nextBytes).toByteString().hex()
-        served.set(0)
         return RelaySession(client, token, url, headers, origin).also { session = it }.entryUrl
     }
 
     @Synchronized
     override fun close() {
         if (socket.isClosed) return
+        val requests = requestCount
         session?.close()
         session = null
         socket.close()
         connections.forEach(Socket::close)
         workers.shutdownNow()
-        log("Relay stopped after ${served.get()} requests")
+        log("Relay stopped after $requests requests")
     }
 
     private fun accept() {
@@ -77,7 +77,16 @@ class RelayServer(
                 return
             }
             connections += connection
-            workers.execute { serve(connection) }
+            if (socket.isClosed) {
+                connection.close()
+                return
+            }
+            try {
+                workers.execute { serve(connection) }
+            } catch (_: RejectedExecutionException) {
+                connection.close()
+                return
+            }
         }
     }
 
@@ -99,8 +108,10 @@ class RelayServer(
                     output.flush()
                 } while (keepAlive)
             }
+        } catch (_: SocketTimeoutException) {
+            return
         } catch (error: IOException) {
-            log("Relay connection ended: ${error.javaClass.simpleName}")
+            if (!socket.isClosed) log("Relay connection ended: ${error.javaClass.simpleName}")
         } finally {
             connections -= connection
         }
@@ -114,7 +125,7 @@ class RelayServer(
             ?: return plain(output, 403, request.keepAlive)
         val upstream = current.urls.toUpstream(parts[1], parts[2])
             ?: return plain(output, 403, request.keepAlive)
-        served.incrementAndGet()
+        current.requests.incrementAndGet()
         val started = System.nanoTime()
         var headSent = false
         return try {

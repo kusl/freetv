@@ -3,6 +3,7 @@ package io.github.kusl.freetv
 import android.content.Context
 import androidx.room3.Room
 import androidx.sqlite.driver.AndroidSQLiteDriver
+import androidx.sqlite.execSQL
 import androidx.test.core.app.ApplicationProvider
 import io.github.kusl.freetv.data.CustomLink
 import io.github.kusl.freetv.data.FreeTvDatabase
@@ -10,6 +11,7 @@ import io.github.kusl.freetv.data.LibraryRepository
 import io.github.kusl.freetv.playlist.Channel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
+import org.json.JSONObject
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
@@ -18,6 +20,7 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import java.io.File
 
 @RunWith(RobolectricTestRunner::class)
 class LibraryRepositoryTest {
@@ -45,6 +48,7 @@ class LibraryRepositoryTest {
             mimeType = "application/x-mpegURL",
             provider = "iptv-org",
             playlist = "https://example.com/list.m3u",
+            id = "A.us@HD",
         )
         library.addFavorite(channel)
         val backup = library.exportFavorites()
@@ -78,6 +82,63 @@ class LibraryRepositoryTest {
         library.clearCustomLinks()
         library.importCustomLinks(backup)
         assertEquals("Mine", library.customLinks.first().single().name)
+    }
+
+    @Test
+    fun skipsRowsThatCannotBePlayed() = runTest {
+        val backup = "1,Good,,https://example.com/1.m3u8\n2,Bad,,not a link\n"
+        assertEquals(1, library.importFavorites(backup))
+        assertEquals(1, library.importCustomLinks(backup))
+        assertEquals(0, library.importCustomLinks(backup))
+        assertEquals("Good", library.customLinks.first().single().name)
+    }
+
+    @Test
+    fun favoritesFollowStreamsThatMove() = runTest {
+        val saved = Channel("One", "https://example.com/old.m3u8", playlist = "a", id = "One.us@SD")
+        library.addFavorite(saved)
+        val moved = saved.copy(url = "https://example.com/new.m3u8")
+        library.refreshFavorites(listOf(moved.copy(id = "One.us@HD"), moved.copy(playlist = "b")))
+        assertEquals(saved, library.favorites.first().single())
+        library.refreshFavorites(listOf(moved))
+        assertEquals(moved, library.favorites.first().single())
+    }
+
+    @Test
+    fun remembersRecentChannelsAndFailures() = runTest {
+        val one = Channel("One", "https://example.com/1.m3u8")
+        library.addRecent(one)
+        library.setProblem(one, "Gone")
+        assertEquals("Gone", library.recent.first().single().problem)
+        assertEquals(setOf(one.url), library.recentFailures.first())
+        library.addRecent(one)
+        assertTrue(library.recentFailures.first().isEmpty())
+        repeat(120) { library.addRecent(Channel("$it", "https://example.com/$it.m3u8")) }
+        assertEquals(100, library.recent.first().size)
+        library.clearRecent()
+        assertTrue(library.recent.first().isEmpty())
+    }
+
+    @Test
+    fun keepsFavoritesFromTheFirstVersion() = runTest {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val schema = JSONObject(File("schemas/${FreeTvDatabase::class.java.name}/1.json").readText()).getJSONObject("database")
+        val file = context.getDatabasePath("old.db").apply { parentFile?.mkdirs() }
+        val connection = AndroidSQLiteDriver().open(file.path)
+        val entities = schema.getJSONArray("entities")
+        repeat(entities.length()) { index ->
+            val entity = entities.getJSONObject(index)
+            connection.execSQL(entity.getString("createSql").replace("\${TABLE_NAME}", entity.getString("tableName")))
+        }
+        val setup = schema.getJSONArray("setupQueries")
+        repeat(setup.length()) { connection.execSQL(setup.getString(it)) }
+        connection.execSQL("INSERT INTO favorites VALUES ('https://example.com/1', 'One', '', '{}', '', '', '', 5)")
+        connection.execSQL("PRAGMA user_version = 1")
+        connection.close()
+        val upgraded = Room.databaseBuilder<FreeTvDatabase>(context, "old.db").setDriver(AndroidSQLiteDriver()).build()
+        val favorites = LibraryRepository(upgraded.library()).favorites.first()
+        upgraded.close()
+        assertEquals(listOf(Channel("One", "https://example.com/1")), favorites)
     }
 
     @Test

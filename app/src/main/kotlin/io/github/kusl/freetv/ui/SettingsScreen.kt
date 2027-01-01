@@ -21,7 +21,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
@@ -86,7 +85,7 @@ private val ThemeMode.label: Int
 
 @Composable
 private fun About() {
-    val links = LocalUriHandler.current
+    val openLink = rememberLinkOpener()
     val source = "https://github.com/kusl/freetv"
     ListItem(
         content = { Text(stringResource(R.string.app_name)) },
@@ -97,10 +96,10 @@ private fun About() {
         Modifier.padding(horizontal = PagePadding, vertical = 8.dp),
         style = MaterialTheme.typography.bodyMedium,
     )
-    LinkRow(R.string.source_code, null) { links.openUri(source) }
-    LinkRow(R.string.license, null) { links.openUri("$source/blob/master/LICENSE") }
-    LinkRow(R.string.about2, null) { links.openUri("$source/issues/new") }
-    LinkRow(R.string.report_channel, null) { links.openUri("https://github.com/iptv-org/iptv/issues/new/choose") }
+    LinkRow(R.string.source_code, null) { openLink(source) }
+    LinkRow(R.string.license, null) { openLink("$source/blob/master/LICENSE") }
+    LinkRow(R.string.about2, null) { openLink("$source/issues/new") }
+    LinkRow(R.string.report_channel, null) { openLink("https://github.com/iptv-org/iptv/issues/new/choose") }
 }
 
 @Composable

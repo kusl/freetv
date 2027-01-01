@@ -5,6 +5,7 @@ readonly PROJECT="freetv"
 readonly SKIP_GLOBS=("docs/llm/*")
 readonly BULK_GLOBS=(
     "app/schemas/*"
+    "app/src/main/assets/*"
     "app/src/main/res/drawable/*"
     "app/src/main/res/values-*"
     "gradlew"
@@ -21,7 +22,7 @@ Writes an LLM context dump of the repository (default: docs/llm/dump.txt).
 
   File tree            all git-tracked files
   Source and docs      full text
-  Artwork, translations, database schemas, wrapper scripts and license
+  Artwork, translations, catalog, database schemas, wrapper scripts and license
                        path only, unless --full is given
   docs/llm/            file tree only
   Binary files         path only
@@ -95,7 +96,7 @@ write_dump() {
     if (( FULL )); then
         echo "# Full text of every text file outside docs/llm. Binary files: path only."
     else
-        echo "# Full text of source, config and docs. Artwork, translations and binary files: path only."
+        echo "# Full text of source, config and docs. Artwork, translations, catalog and binary files: path only."
     fi
     echo
 

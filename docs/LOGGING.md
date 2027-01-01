@@ -3,20 +3,29 @@
 Open Settings, then Logs, to read, share, save or clear the log. The same lines go to Logcat with tags that start with `FreeTV/`:
 
 ```bash
-adb logcat -s 'FreeTV/App' 'FreeTV/Player' 'FreeTV/Cast' 'FreeTV/Relay' 'FreeTV/Playlist' 'FreeTV/Backup' 'FreeTV/Log'
+adb logcat -s 'FreeTV/App' 'FreeTV/Network' 'FreeTV/Player' 'FreeTV/Cast' 'FreeTV/Relay' 'FreeTV/Playlist' 'FreeTV/Details' 'FreeTV/Library' 'FreeTV/Backup' 'FreeTV/Log'
 ```
+
+Saved and shared logs are named after the current date and time, for example `freetv-log-2027-01-31_18-30-00.txt`, so a new one never replaces an old one. They start with the time of the export, the app version, the device, the language and the time zone. Times in the log are local times.
+
+The screen shows the newest entry first. **Problems** hides everything except warnings and errors.
 
 ## Content
 
 | Tag | Events |
 | --- | --- |
-| `App` | App version, device, Android version, crashes with stack traces, how the previous process ended |
+| `App` | App version, device, Android version, language, time zone, crashes with stack traces, how the previous process ended |
+| `Network` | Type of connection, and every change of it |
 | `Playlist` | Number of channels, source, network or cache, duration, failures |
-| `Player` | Opened channel, state changes, video and audio format, dropped frames, load errors, playback errors |
+| `Player` | Opened channel, time until it plays, stalls of a second or more, video and audio format, dropped frames, load errors, playback errors, reconnections, why the app gave up, and a summary when a channel is closed |
+| `Details` | Channel details that could not be read |
+| `Library` | Favorites that moved to a new address |
 | `Cast` | Session changes, chosen route, receiver errors, switch to the relay |
 | `Relay` | Start and stop, every request with status, host, size and duration |
-| `Backup` | Imports, and imports or exports that failed |
+| `Backup` | Imports, and skipped rows, imports or exports that failed |
 | `Log` | Problems with the log itself |
+
+Errors that are normal for internet streams, such as a missing file or a lost connection, take one line with the original cause. Everything else gets a full stack trace.
 
 ## Privacy
 

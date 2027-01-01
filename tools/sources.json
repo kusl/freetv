@@ -1,0 +1,67 @@
+{
+  "providers": {
+    "iptv-org": {
+      "url": "https://iptv-org.github.io/iptv/{}.m3u",
+      "verified": true,
+      "groups": true
+    },
+    "free-tv": {
+      "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_{}.m3u8",
+      "verified": false,
+      "groups": false
+    },
+    "kodinerds": {
+      "url": "https://raw.githubusercontent.com/jnk22/kodinerds-iptv/master/iptv/kodi/{}.m3u",
+      "verified": false,
+      "groups": true
+    }
+  },
+  "freeTv": {
+    "countries": {
+      "czech_republic": "cz",
+      "korea": "kr",
+      "macau": "mo",
+      "spain_vod": "es",
+      "trinidad": "tt",
+      "turkey": "tr",
+      "usa": "us",
+      "usa_vod": "us"
+    },
+    "categories": {
+      "zz_documentaries_ar": "documentary",
+      "zz_documentaries_en": "documentary",
+      "zz_movies": "movies",
+      "zz_music_en": "music",
+      "zz_news_ar": "news",
+      "zz_news_en": "news",
+      "zz_news_es": "news",
+      "zz_vod_it": "entertainment"
+    },
+    "ignored": [
+      "hongkong"
+    ]
+  },
+  "extra": {
+    "countries": {
+      "de": [
+        "kodinerds:kodi_tv"
+      ]
+    }
+  },
+  "names": {
+    "countries": {
+      "cw": "Curaçao",
+      "int": "International",
+      "re": "Réunion",
+      "tr": "Türkiye"
+    }
+  },
+  "excluded": {
+    "categories": [
+      "xxx"
+    ],
+    "languages": [
+      "und"
+    ]
+  }
+}

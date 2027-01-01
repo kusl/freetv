@@ -54,6 +54,7 @@ internal class CastRouter(
     private val alwaysRelay: () -> Boolean,
     private val reload: (Channel) -> Unit,
     private val createRelay: () -> RelayServer?,
+    private val isRelayAllowed: () -> Boolean = { LocalNetwork.isAllowed(context) },
 ) : RemoteMediaClient.Callback(), MediaItemConverter, SessionManagerListener<CastSession> {
     private val fallback = DefaultMediaItemConverter()
     private val wakeLock = context.getSystemService(PowerManager::class.java)
@@ -117,7 +118,7 @@ internal class CastRouter(
     }
 
     private fun openRelay(channel: Channel): String? {
-        if (!LocalNetwork.isAllowed(context)) {
+        if (!isRelayAllowed()) {
             AppLog.warn("Cast", "The relay needs local network access")
             status.value = CastStatus(CastRoute.Direct, CastProblem.PermissionNeeded)
             return null

@@ -17,7 +17,7 @@ internal class ChannelMediaSourceFactory(
     private val client: OkHttpClient,
 ) : MediaSource.Factory {
     private var drm: DrmSessionManagerProvider? = null
-    private var errors: LoadErrorHandlingPolicy? = null
+    private var errors: LoadErrorHandlingPolicy = StreamErrorPolicy()
 
     override fun setDrmSessionManagerProvider(provider: DrmSessionManagerProvider) = apply { drm = provider }
 
@@ -30,7 +30,7 @@ internal class ChannelMediaSourceFactory(
             .setDefaultRequestProperties(mediaItem.channel?.headers.orEmpty())
         val factory = DefaultMediaSourceFactory(DefaultDataSource.Factory(context, http))
         drm?.let(factory::setDrmSessionManagerProvider)
-        errors?.let(factory::setLoadErrorHandlingPolicy)
+        factory.setLoadErrorHandlingPolicy(errors)
         return factory.createMediaSource(mediaItem)
     }
 }

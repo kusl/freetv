@@ -1,7 +1,5 @@
 package io.github.kusl.freetv.ui
 
-import android.content.Context
-import android.content.res.Configuration
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Box
@@ -33,21 +31,21 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.kusl.freetv.AppContainer
 import io.github.kusl.freetv.R
+import io.github.kusl.freetv.catalog.Catalog
 import io.github.kusl.freetv.catalog.CatalogItem
 import io.github.kusl.freetv.catalog.CatalogKind
 import io.github.kusl.freetv.playlist.Channel
-import java.util.Locale
 
 private enum class HomeTab(@StringRes val title: Int, @DrawableRes val icon: Int) {
     Browse(R.string.browse, R.drawable.ic_tv),
     Favorites(R.string.favorite, R.drawable.ic_favorite),
+    Recent(R.string.recent, R.drawable.ic_history),
     Links(R.string.add_link, R.drawable.ic_link),
 }
 
@@ -87,8 +85,9 @@ fun HomeScreen(
         ) { padding ->
             Box(Modifier.padding(padding)) {
                 when (tab) {
-                    HomeTab.Browse -> BrowseTab(onOpenCatalog)
-                    HomeTab.Favorites -> FavoritesTab(container.library, snackbar, onOpenChannel)
+                    HomeTab.Browse -> BrowseTab(container.catalog, onOpenCatalog)
+                    HomeTab.Favorites -> FavoritesTab(container, snackbar, onOpenChannel)
+                    HomeTab.Recent -> RecentTab(container, onOpenChannel)
                     HomeTab.Links -> LinksTab(container.library, snackbar, onOpenChannel)
                 }
             }
@@ -98,12 +97,12 @@ fun HomeScreen(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun BrowseTab(onOpen: (CatalogItem) -> Unit) {
+private fun BrowseTab(catalog: Catalog, onOpen: (CatalogItem) -> Unit) {
     var kind by rememberSaveable { mutableStateOf(CatalogKind.Country) }
     var query by rememberSaveable(kind) { mutableStateOf("") }
-    val context = LocalContext.current
-    val configuration = LocalConfiguration.current
-    val entries = remember(kind, configuration) { kind.items.map { it to searchKeys(context, it) } }
+    val resources = LocalResources.current
+    val items = catalog.items(kind, resources)
+    val entries = remember(items) { items.map { it to setOf(searchKey(it.title), searchKey(it.name)) } }
     val visible = remember(entries, query) {
         val term = searchKey(query)
         entries.filter { (_, keys) -> keys.any { term in it } }.map { it.first }
@@ -131,7 +130,7 @@ private fun BrowseTab(onOpen: (CatalogItem) -> Unit) {
         ) {
             items(visible, key = { "${it.kind}/${it.code}" }) { item ->
                 ListItem(
-                    content = { Text(stringResource(item.title)) },
+                    content = { Text(item.title) },
                     leadingContent = { CatalogBadge(item) },
                     onClick = { onOpen(item) },
                 )
@@ -153,9 +152,4 @@ private fun CatalogBadge(item: CatalogItem) {
             Text(item.badge, style = style, color = MaterialTheme.colorScheme.primary, maxLines = 1)
         }
     }
-}
-
-private fun searchKeys(context: Context, item: CatalogItem): List<String> {
-    val english = context.createConfigurationContext(Configuration().apply { setLocale(Locale.ENGLISH) })
-    return listOf(searchKey(context.getString(item.title)), searchKey(english.getString(item.title)))
 }

@@ -12,6 +12,7 @@ import java.net.InetAddress
 import java.net.Proxy
 import java.net.UnknownHostException
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicLong
 
 internal class RelaySession(
     client: OkHttpClient,
@@ -22,6 +23,8 @@ internal class RelaySession(
 ) : Closeable {
     val urls = RelayUrls("$origin/$token")
     val entryUrl = urls.toRelay(source)
+
+    val requests = AtomicLong()
 
     private val calls = ConcurrentHashMap.newKeySet<Call>()
 

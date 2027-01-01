@@ -41,7 +41,7 @@ The app listens to the receiver through `RemoteMediaClient.Callback`. Media3 doe
 
 ### Permission
 
-Android 17 protects the local network. The app asks for the nearby devices permission the first time a channel needs the relay, or when a channel itself is on the local network. Direct casting works without it.
+Android 17 protects the local network. The app asks for the permission the first time a channel needs the relay, or when a channel itself is on the local network. Direct casting works without it. After a refusal the player has an **Allow access** button. It asks again, or opens the system settings when Android no longer shows the question.
 
 ## Messages
 

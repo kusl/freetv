@@ -1,0 +1,3476 @@
+{
+  "providers": {
+    "iptv-org": {
+      "url": "https://iptv-org.github.io/iptv/{}.m3u",
+      "verified": true,
+      "groups": true
+    },
+    "free-tv": {
+      "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_{}.m3u8",
+      "verified": false,
+      "groups": false
+    },
+    "kodinerds": {
+      "url": "https://raw.githubusercontent.com/jnk22/kodinerds-iptv/master/iptv/kodi/{}.m3u",
+      "verified": false,
+      "groups": true
+    }
+  },
+  "countries": [
+    {
+      "code": "af",
+      "name": "Afghanistan",
+      "playlists": [
+        "iptv-org:countries/af"
+      ]
+    },
+    {
+      "code": "al",
+      "name": "Albania",
+      "playlists": [
+        "iptv-org:countries/al",
+        "free-tv:albania"
+      ]
+    },
+    {
+      "code": "dz",
+      "name": "Algeria",
+      "playlists": [
+        "iptv-org:countries/dz"
+      ]
+    },
+    {
+      "code": "ad",
+      "name": "Andorra",
+      "playlists": [
+        "iptv-org:countries/ad",
+        "free-tv:andorra"
+      ]
+    },
+    {
+      "code": "ao",
+      "name": "Angola",
+      "playlists": [
+        "iptv-org:countries/ao"
+      ]
+    },
+    {
+      "code": "ag",
+      "name": "Antigua and Barbuda",
+      "playlists": [
+        "iptv-org:countries/ag"
+      ]
+    },
+    {
+      "code": "ar",
+      "name": "Argentina",
+      "playlists": [
+        "iptv-org:countries/ar",
+        "free-tv:argentina"
+      ]
+    },
+    {
+      "code": "am",
+      "name": "Armenia",
+      "playlists": [
+        "iptv-org:countries/am",
+        "free-tv:armenia"
+      ]
+    },
+    {
+      "code": "aw",
+      "name": "Aruba",
+      "playlists": [
+        "iptv-org:countries/aw"
+      ]
+    },
+    {
+      "code": "au",
+      "name": "Australia",
+      "playlists": [
+        "iptv-org:countries/au",
+        "free-tv:australia"
+      ]
+    },
+    {
+      "code": "at",
+      "name": "Austria",
+      "playlists": [
+        "iptv-org:countries/at",
+        "free-tv:austria"
+      ]
+    },
+    {
+      "code": "az",
+      "name": "Azerbaijan",
+      "playlists": [
+        "iptv-org:countries/az",
+        "free-tv:azerbaijan"
+      ]
+    },
+    {
+      "code": "bs",
+      "name": "Bahamas",
+      "playlists": [
+        "iptv-org:countries/bs"
+      ]
+    },
+    {
+      "code": "bh",
+      "name": "Bahrain",
+      "playlists": [
+        "iptv-org:countries/bh"
+      ]
+    },
+    {
+      "code": "bd",
+      "name": "Bangladesh",
+      "playlists": [
+        "iptv-org:countries/bd"
+      ]
+    },
+    {
+      "code": "bb",
+      "name": "Barbados",
+      "playlists": [
+        "iptv-org:countries/bb"
+      ]
+    },
+    {
+      "code": "by",
+      "name": "Belarus",
+      "playlists": [
+        "iptv-org:countries/by",
+        "free-tv:belarus"
+      ]
+    },
+    {
+      "code": "be",
+      "name": "Belgium",
+      "playlists": [
+        "iptv-org:countries/be",
+        "free-tv:belgium"
+      ]
+    },
+    {
+      "code": "bz",
+      "name": "Belize",
+      "playlists": [
+        "iptv-org:countries/bz"
+      ]
+    },
+    {
+      "code": "bj",
+      "name": "Benin",
+      "playlists": [
+        "iptv-org:countries/bj"
+      ]
+    },
+    {
+      "code": "bo",
+      "name": "Bolivia",
+      "playlists": [
+        "iptv-org:countries/bo"
+      ]
+    },
+    {
+      "code": "bq",
+      "name": "Bonaire",
+      "playlists": [
+        "iptv-org:countries/bq"
+      ]
+    },
+    {
+      "code": "ba",
+      "name": "Bosnia and Herzegovina",
+      "playlists": [
+        "iptv-org:countries/ba",
+        "free-tv:bosnia_and_herzegovina"
+      ]
+    },
+    {
+      "code": "br",
+      "name": "Brazil",
+      "playlists": [
+        "iptv-org:countries/br",
+        "free-tv:brazil"
+      ]
+    },
+    {
+      "code": "vg",
+      "name": "British Virgin Islands",
+      "playlists": [
+        "iptv-org:countries/vg"
+      ]
+    },
+    {
+      "code": "bn",
+      "name": "Brunei",
+      "playlists": [
+        "iptv-org:countries/bn"
+      ]
+    },
+    {
+      "code": "bg",
+      "name": "Bulgaria",
+      "playlists": [
+        "iptv-org:countries/bg",
+        "free-tv:bulgaria"
+      ]
+    },
+    {
+      "code": "bf",
+      "name": "Burkina Faso",
+      "playlists": [
+        "iptv-org:countries/bf"
+      ]
+    },
+    {
+      "code": "bi",
+      "name": "Burundi",
+      "playlists": [
+        "iptv-org:countries/bi"
+      ]
+    },
+    {
+      "code": "kh",
+      "name": "Cambodia",
+      "playlists": [
+        "iptv-org:countries/kh"
+      ]
+    },
+    {
+      "code": "cm",
+      "name": "Cameroon",
+      "playlists": [
+        "iptv-org:countries/cm"
+      ]
+    },
+    {
+      "code": "ca",
+      "name": "Canada",
+      "playlists": [
+        "iptv-org:countries/ca",
+        "free-tv:canada"
+      ]
+    },
+    {
+      "code": "cv",
+      "name": "Cape Verde",
+      "playlists": [
+        "iptv-org:countries/cv"
+      ]
+    },
+    {
+      "code": "td",
+      "name": "Chad",
+      "playlists": [
+        "iptv-org:countries/td",
+        "free-tv:chad"
+      ]
+    },
+    {
+      "code": "cl",
+      "name": "Chile",
+      "playlists": [
+        "iptv-org:countries/cl",
+        "free-tv:chile"
+      ]
+    },
+    {
+      "code": "cn",
+      "name": "China",
+      "playlists": [
+        "iptv-org:countries/cn",
+        "free-tv:china"
+      ]
+    },
+    {
+      "code": "co",
+      "name": "Colombia",
+      "playlists": [
+        "iptv-org:countries/co"
+      ]
+    },
+    {
+      "code": "km",
+      "name": "Comoros",
+      "playlists": [
+        "iptv-org:countries/km"
+      ]
+    },
+    {
+      "code": "cr",
+      "name": "Costa Rica",
+      "playlists": [
+        "iptv-org:countries/cr",
+        "free-tv:costa_rica"
+      ]
+    },
+    {
+      "code": "hr",
+      "name": "Croatia",
+      "playlists": [
+        "iptv-org:countries/hr",
+        "free-tv:croatia"
+      ]
+    },
+    {
+      "code": "cu",
+      "name": "Cuba",
+      "playlists": [
+        "iptv-org:countries/cu"
+      ]
+    },
+    {
+      "code": "cw",
+      "name": "Curaçao",
+      "playlists": [
+        "iptv-org:countries/cw"
+      ]
+    },
+    {
+      "code": "cy",
+      "name": "Cyprus",
+      "playlists": [
+        "iptv-org:countries/cy",
+        "free-tv:cyprus"
+      ]
+    },
+    {
+      "code": "cz",
+      "name": "Czech Republic",
+      "playlists": [
+        "iptv-org:countries/cz",
+        "free-tv:czech_republic"
+      ]
+    },
+    {
+      "code": "cd",
+      "name": "Democratic Republic of the Congo",
+      "playlists": [
+        "iptv-org:countries/cd"
+      ]
+    },
+    {
+      "code": "dk",
+      "name": "Denmark",
+      "playlists": [
+        "iptv-org:countries/dk",
+        "free-tv:denmark"
+      ]
+    },
+    {
+      "code": "dj",
+      "name": "Djibouti",
+      "playlists": [
+        "iptv-org:countries/dj"
+      ]
+    },
+    {
+      "code": "do",
+      "name": "Dominican Republic",
+      "playlists": [
+        "iptv-org:countries/do",
+        "free-tv:dominican_republic"
+      ]
+    },
+    {
+      "code": "ec",
+      "name": "Ecuador",
+      "playlists": [
+        "iptv-org:countries/ec"
+      ]
+    },
+    {
+      "code": "eg",
+      "name": "Egypt",
+      "playlists": [
+        "iptv-org:countries/eg",
+        "free-tv:egypt"
+      ]
+    },
+    {
+      "code": "sv",
+      "name": "El Salvador",
+      "playlists": [
+        "iptv-org:countries/sv"
+      ]
+    },
+    {
+      "code": "gq",
+      "name": "Equatorial Guinea",
+      "playlists": [
+        "iptv-org:countries/gq"
+      ]
+    },
+    {
+      "code": "er",
+      "name": "Eritrea",
+      "playlists": [
+        "iptv-org:countries/er"
+      ]
+    },
+    {
+      "code": "ee",
+      "name": "Estonia",
+      "playlists": [
+        "iptv-org:countries/ee",
+        "free-tv:estonia"
+      ]
+    },
+    {
+      "code": "et",
+      "name": "Ethiopia",
+      "playlists": [
+        "iptv-org:countries/et"
+      ]
+    },
+    {
+      "code": "fo",
+      "name": "Faroe Islands",
+      "playlists": [
+        "free-tv:faroe_islands"
+      ]
+    },
+    {
+      "code": "fj",
+      "name": "Fiji",
+      "playlists": [
+        "iptv-org:countries/fj"
+      ]
+    },
+    {
+      "code": "fi",
+      "name": "Finland",
+      "playlists": [
+        "iptv-org:countries/fi",
+        "free-tv:finland"
+      ]
+    },
+    {
+      "code": "fr",
+      "name": "France",
+      "playlists": [
+        "iptv-org:countries/fr",
+        "free-tv:france"
+      ]
+    },
+    {
+      "code": "gf",
+      "name": "French Guiana",
+      "playlists": [
+        "iptv-org:countries/gf"
+      ]
+    },
+    {
+      "code": "pf",
+      "name": "French Polynesia",
+      "playlists": [
+        "iptv-org:countries/pf"
+      ]
+    },
+    {
+      "code": "gm",
+      "name": "Gambia",
+      "playlists": [
+        "iptv-org:countries/gm"
+      ]
+    },
+    {
+      "code": "ge",
+      "name": "Georgia",
+      "playlists": [
+        "iptv-org:countries/ge",
+        "free-tv:georgia"
+      ]
+    },
+    {
+      "code": "de",
+      "name": "Germany",
+      "playlists": [
+        "iptv-org:countries/de",
+        "free-tv:germany",
+        "kodinerds:kodi_tv"
+      ]
+    },
+    {
+      "code": "gh",
+      "name": "Ghana",
+      "playlists": [
+        "iptv-org:countries/gh"
+      ]
+    },
+    {
+      "code": "gr",
+      "name": "Greece",
+      "playlists": [
+        "iptv-org:countries/gr",
+        "free-tv:greece"
+      ]
+    },
+    {
+      "code": "gl",
+      "name": "Greenland",
+      "playlists": [
+        "free-tv:greenland"
+      ]
+    },
+    {
+      "code": "gp",
+      "name": "Guadeloupe",
+      "playlists": [
+        "iptv-org:countries/gp"
+      ]
+    },
+    {
+      "code": "gu",
+      "name": "Guam",
+      "playlists": [
+        "iptv-org:countries/gu"
+      ]
+    },
+    {
+      "code": "gt",
+      "name": "Guatemala",
+      "playlists": [
+        "iptv-org:countries/gt"
+      ]
+    },
+    {
+      "code": "gg",
+      "name": "Guernsey",
+      "playlists": [
+        "iptv-org:countries/gg"
+      ]
+    },
+    {
+      "code": "gn",
+      "name": "Guinea",
+      "playlists": [
+        "iptv-org:countries/gn"
+      ]
+    },
+    {
+      "code": "gy",
+      "name": "Guyana",
+      "playlists": [
+        "iptv-org:countries/gy"
+      ]
+    },
+    {
+      "code": "ht",
+      "name": "Haiti",
+      "playlists": [
+        "iptv-org:countries/ht"
+      ]
+    },
+    {
+      "code": "hn",
+      "name": "Honduras",
+      "playlists": [
+        "iptv-org:countries/hn"
+      ]
+    },
+    {
+      "code": "hk",
+      "name": "Hong Kong",
+      "playlists": [
+        "iptv-org:countries/hk",
+        "free-tv:hong_kong"
+      ]
+    },
+    {
+      "code": "hu",
+      "name": "Hungary",
+      "playlists": [
+        "iptv-org:countries/hu",
+        "free-tv:hungary"
+      ]
+    },
+    {
+      "code": "is",
+      "name": "Iceland",
+      "playlists": [
+        "iptv-org:countries/is",
+        "free-tv:iceland"
+      ]
+    },
+    {
+      "code": "in",
+      "name": "India",
+      "playlists": [
+        "iptv-org:countries/in",
+        "free-tv:india"
+      ]
+    },
+    {
+      "code": "id",
+      "name": "Indonesia",
+      "playlists": [
+        "iptv-org:countries/id",
+        "free-tv:indonesia"
+      ]
+    },
+    {
+      "code": "int",
+      "name": "International",
+      "playlists": [
+        "iptv-org:countries/int"
+      ]
+    },
+    {
+      "code": "ir",
+      "name": "Iran",
+      "playlists": [
+        "iptv-org:countries/ir",
+        "free-tv:iran"
+      ]
+    },
+    {
+      "code": "iq",
+      "name": "Iraq",
+      "playlists": [
+        "iptv-org:countries/iq",
+        "free-tv:iraq"
+      ]
+    },
+    {
+      "code": "ie",
+      "name": "Ireland",
+      "playlists": [
+        "iptv-org:countries/ie",
+        "free-tv:ireland"
+      ]
+    },
+    {
+      "code": "il",
+      "name": "Israel",
+      "playlists": [
+        "iptv-org:countries/il",
+        "free-tv:israel"
+      ]
+    },
+    {
+      "code": "it",
+      "name": "Italy",
+      "playlists": [
+        "iptv-org:countries/it",
+        "free-tv:italy"
+      ]
+    },
+    {
+      "code": "ci",
+      "name": "Ivory Coast",
+      "playlists": [
+        "iptv-org:countries/ci"
+      ]
+    },
+    {
+      "code": "jm",
+      "name": "Jamaica",
+      "playlists": [
+        "iptv-org:countries/jm"
+      ]
+    },
+    {
+      "code": "jp",
+      "name": "Japan",
+      "playlists": [
+        "iptv-org:countries/jp",
+        "free-tv:japan"
+      ]
+    },
+    {
+      "code": "jo",
+      "name": "Jordan",
+      "playlists": [
+        "iptv-org:countries/jo"
+      ]
+    },
+    {
+      "code": "kz",
+      "name": "Kazakhstan",
+      "playlists": [
+        "iptv-org:countries/kz",
+        "free-tv:kazakhstan"
+      ]
+    },
+    {
+      "code": "ke",
+      "name": "Kenya",
+      "playlists": [
+        "iptv-org:countries/ke",
+        "free-tv:kenya"
+      ]
+    },
+    {
+      "code": "xk",
+      "name": "Kosovo",
+      "playlists": [
+        "iptv-org:countries/xk",
+        "free-tv:kosovo"
+      ]
+    },
+    {
+      "code": "kw",
+      "name": "Kuwait",
+      "playlists": [
+        "iptv-org:countries/kw"
+      ]
+    },
+    {
+      "code": "kg",
+      "name": "Kyrgyzstan",
+      "playlists": [
+        "iptv-org:countries/kg"
+      ]
+    },
+    {
+      "code": "la",
+      "name": "Laos",
+      "playlists": [
+        "iptv-org:countries/la"
+      ]
+    },
+    {
+      "code": "lv",
+      "name": "Latvia",
+      "playlists": [
+        "iptv-org:countries/lv",
+        "free-tv:latvia"
+      ]
+    },
+    {
+      "code": "lb",
+      "name": "Lebanon",
+      "playlists": [
+        "iptv-org:countries/lb",
+        "free-tv:lebanon"
+      ]
+    },
+    {
+      "code": "ly",
+      "name": "Libya",
+      "playlists": [
+        "iptv-org:countries/ly"
+      ]
+    },
+    {
+      "code": "li",
+      "name": "Liechtenstein",
+      "playlists": [
+        "iptv-org:countries/li"
+      ]
+    },
+    {
+      "code": "lt",
+      "name": "Lithuania",
+      "playlists": [
+        "iptv-org:countries/lt",
+        "free-tv:lithuania"
+      ]
+    },
+    {
+      "code": "lu",
+      "name": "Luxembourg",
+      "playlists": [
+        "iptv-org:countries/lu",
+        "free-tv:luxembourg"
+      ]
+    },
+    {
+      "code": "mo",
+      "name": "Macao",
+      "playlists": [
+        "iptv-org:countries/mo",
+        "free-tv:macau"
+      ]
+    },
+    {
+      "code": "mg",
+      "name": "Madagascar",
+      "playlists": [
+        "iptv-org:countries/mg"
+      ]
+    },
+    {
+      "code": "mw",
+      "name": "Malawi",
+      "playlists": [
+        "iptv-org:countries/mw"
+      ]
+    },
+    {
+      "code": "my",
+      "name": "Malaysia",
+      "playlists": [
+        "iptv-org:countries/my"
+      ]
+    },
+    {
+      "code": "mv",
+      "name": "Maldives",
+      "playlists": [
+        "iptv-org:countries/mv"
+      ]
+    },
+    {
+      "code": "ml",
+      "name": "Mali",
+      "playlists": [
+        "iptv-org:countries/ml"
+      ]
+    },
+    {
+      "code": "mt",
+      "name": "Malta",
+      "playlists": [
+        "iptv-org:countries/mt",
+        "free-tv:malta"
+      ]
+    },
+    {
+      "code": "mq",
+      "name": "Martinique",
+      "playlists": [
+        "iptv-org:countries/mq"
+      ]
+    },
+    {
+      "code": "mr",
+      "name": "Mauritania",
+      "playlists": [
+        "iptv-org:countries/mr"
+      ]
+    },
+    {
+      "code": "mu",
+      "name": "Mauritius",
+      "playlists": [
+        "iptv-org:countries/mu"
+      ]
+    },
+    {
+      "code": "mx",
+      "name": "Mexico",
+      "playlists": [
+        "iptv-org:countries/mx",
+        "free-tv:mexico"
+      ]
+    },
+    {
+      "code": "md",
+      "name": "Moldova",
+      "playlists": [
+        "iptv-org:countries/md",
+        "free-tv:moldova"
+      ]
+    },
+    {
+      "code": "mc",
+      "name": "Monaco",
+      "playlists": [
+        "iptv-org:countries/mc",
+        "free-tv:monaco"
+      ]
+    },
+    {
+      "code": "mn",
+      "name": "Mongolia",
+      "playlists": [
+        "iptv-org:countries/mn",
+        "free-tv:mongolia"
+      ]
+    },
+    {
+      "code": "me",
+      "name": "Montenegro",
+      "playlists": [
+        "iptv-org:countries/me",
+        "free-tv:montenegro"
+      ]
+    },
+    {
+      "code": "ma",
+      "name": "Morocco",
+      "playlists": [
+        "iptv-org:countries/ma"
+      ]
+    },
+    {
+      "code": "mz",
+      "name": "Mozambique",
+      "playlists": [
+        "iptv-org:countries/mz"
+      ]
+    },
+    {
+      "code": "mm",
+      "name": "Myanmar",
+      "playlists": [
+        "iptv-org:countries/mm"
+      ]
+    },
+    {
+      "code": "na",
+      "name": "Namibia",
+      "playlists": [
+        "iptv-org:countries/na"
+      ]
+    },
+    {
+      "code": "np",
+      "name": "Nepal",
+      "playlists": [
+        "iptv-org:countries/np"
+      ]
+    },
+    {
+      "code": "nl",
+      "name": "Netherlands",
+      "playlists": [
+        "iptv-org:countries/nl",
+        "free-tv:netherlands"
+      ]
+    },
+    {
+      "code": "nc",
+      "name": "New Caledonia",
+      "playlists": [
+        "iptv-org:countries/nc"
+      ]
+    },
+    {
+      "code": "nz",
+      "name": "New Zealand",
+      "playlists": [
+        "iptv-org:countries/nz"
+      ]
+    },
+    {
+      "code": "ni",
+      "name": "Nicaragua",
+      "playlists": [
+        "iptv-org:countries/ni"
+      ]
+    },
+    {
+      "code": "ne",
+      "name": "Niger",
+      "playlists": [
+        "iptv-org:countries/ne"
+      ]
+    },
+    {
+      "code": "ng",
+      "name": "Nigeria",
+      "playlists": [
+        "iptv-org:countries/ng",
+        "free-tv:nigeria"
+      ]
+    },
+    {
+      "code": "kp",
+      "name": "North Korea",
+      "playlists": [
+        "iptv-org:countries/kp",
+        "free-tv:north_korea"
+      ]
+    },
+    {
+      "code": "mk",
+      "name": "North Macedonia",
+      "playlists": [
+        "iptv-org:countries/mk",
+        "free-tv:north_macedonia"
+      ]
+    },
+    {
+      "code": "no",
+      "name": "Norway",
+      "playlists": [
+        "iptv-org:countries/no",
+        "free-tv:norway"
+      ]
+    },
+    {
+      "code": "om",
+      "name": "Oman",
+      "playlists": [
+        "iptv-org:countries/om"
+      ]
+    },
+    {
+      "code": "pk",
+      "name": "Pakistan",
+      "playlists": [
+        "iptv-org:countries/pk"
+      ]
+    },
+    {
+      "code": "ps",
+      "name": "Palestine",
+      "playlists": [
+        "iptv-org:countries/ps"
+      ]
+    },
+    {
+      "code": "pa",
+      "name": "Panama",
+      "playlists": [
+        "iptv-org:countries/pa"
+      ]
+    },
+    {
+      "code": "pg",
+      "name": "Papua New Guinea",
+      "playlists": [
+        "iptv-org:countries/pg"
+      ]
+    },
+    {
+      "code": "py",
+      "name": "Paraguay",
+      "playlists": [
+        "iptv-org:countries/py",
+        "free-tv:paraguay"
+      ]
+    },
+    {
+      "code": "pe",
+      "name": "Peru",
+      "playlists": [
+        "iptv-org:countries/pe",
+        "free-tv:peru"
+      ]
+    },
+    {
+      "code": "ph",
+      "name": "Philippines",
+      "playlists": [
+        "iptv-org:countries/ph"
+      ]
+    },
+    {
+      "code": "pl",
+      "name": "Poland",
+      "playlists": [
+        "iptv-org:countries/pl",
+        "free-tv:poland"
+      ]
+    },
+    {
+      "code": "pt",
+      "name": "Portugal",
+      "playlists": [
+        "iptv-org:countries/pt",
+        "free-tv:portugal"
+      ]
+    },
+    {
+      "code": "pr",
+      "name": "Puerto Rico",
+      "playlists": [
+        "iptv-org:countries/pr"
+      ]
+    },
+    {
+      "code": "qa",
+      "name": "Qatar",
+      "playlists": [
+        "iptv-org:countries/qa",
+        "free-tv:qatar"
+      ]
+    },
+    {
+      "code": "cg",
+      "name": "Republic of the Congo",
+      "playlists": [
+        "iptv-org:countries/cg"
+      ]
+    },
+    {
+      "code": "re",
+      "name": "Réunion",
+      "playlists": [
+        "iptv-org:countries/re"
+      ]
+    },
+    {
+      "code": "ro",
+      "name": "Romania",
+      "playlists": [
+        "iptv-org:countries/ro",
+        "free-tv:romania"
+      ]
+    },
+    {
+      "code": "ru",
+      "name": "Russia",
+      "playlists": [
+        "iptv-org:countries/ru",
+        "free-tv:russia"
+      ]
+    },
+    {
+      "code": "rw",
+      "name": "Rwanda",
+      "playlists": [
+        "iptv-org:countries/rw"
+      ]
+    },
+    {
+      "code": "kn",
+      "name": "Saint Kitts and Nevis",
+      "playlists": [
+        "iptv-org:countries/kn"
+      ]
+    },
+    {
+      "code": "lc",
+      "name": "Saint Lucia",
+      "playlists": [
+        "iptv-org:countries/lc"
+      ]
+    },
+    {
+      "code": "vc",
+      "name": "Saint Vincent and the Grenadines",
+      "playlists": [
+        "iptv-org:countries/vc"
+      ]
+    },
+    {
+      "code": "ws",
+      "name": "Samoa",
+      "playlists": [
+        "iptv-org:countries/ws"
+      ]
+    },
+    {
+      "code": "sm",
+      "name": "San Marino",
+      "playlists": [
+        "iptv-org:countries/sm",
+        "free-tv:san_marino"
+      ]
+    },
+    {
+      "code": "sa",
+      "name": "Saudi Arabia",
+      "playlists": [
+        "iptv-org:countries/sa",
+        "free-tv:saudi_arabia"
+      ]
+    },
+    {
+      "code": "sn",
+      "name": "Senegal",
+      "playlists": [
+        "iptv-org:countries/sn"
+      ]
+    },
+    {
+      "code": "rs",
+      "name": "Serbia",
+      "playlists": [
+        "iptv-org:countries/rs",
+        "free-tv:serbia"
+      ]
+    },
+    {
+      "code": "sl",
+      "name": "Sierra Leone",
+      "playlists": [
+        "iptv-org:countries/sl"
+      ]
+    },
+    {
+      "code": "sg",
+      "name": "Singapore",
+      "playlists": [
+        "iptv-org:countries/sg"
+      ]
+    },
+    {
+      "code": "sx",
+      "name": "Sint Maarten",
+      "playlists": [
+        "iptv-org:countries/sx"
+      ]
+    },
+    {
+      "code": "sk",
+      "name": "Slovakia",
+      "playlists": [
+        "iptv-org:countries/sk",
+        "free-tv:slovakia"
+      ]
+    },
+    {
+      "code": "si",
+      "name": "Slovenia",
+      "playlists": [
+        "iptv-org:countries/si",
+        "free-tv:slovenia"
+      ]
+    },
+    {
+      "code": "so",
+      "name": "Somalia",
+      "playlists": [
+        "iptv-org:countries/so",
+        "free-tv:somalia"
+      ]
+    },
+    {
+      "code": "za",
+      "name": "South Africa",
+      "playlists": [
+        "iptv-org:countries/za"
+      ]
+    },
+    {
+      "code": "kr",
+      "name": "South Korea",
+      "playlists": [
+        "iptv-org:countries/kr",
+        "free-tv:korea"
+      ]
+    },
+    {
+      "code": "es",
+      "name": "Spain",
+      "playlists": [
+        "iptv-org:countries/es",
+        "free-tv:spain",
+        "free-tv:spain_vod"
+      ]
+    },
+    {
+      "code": "lk",
+      "name": "Sri Lanka",
+      "playlists": [
+        "iptv-org:countries/lk"
+      ]
+    },
+    {
+      "code": "sd",
+      "name": "Sudan",
+      "playlists": [
+        "iptv-org:countries/sd"
+      ]
+    },
+    {
+      "code": "sr",
+      "name": "Suriname",
+      "playlists": [
+        "iptv-org:countries/sr"
+      ]
+    },
+    {
+      "code": "se",
+      "name": "Sweden",
+      "playlists": [
+        "iptv-org:countries/se",
+        "free-tv:sweden"
+      ]
+    },
+    {
+      "code": "ch",
+      "name": "Switzerland",
+      "playlists": [
+        "iptv-org:countries/ch",
+        "free-tv:switzerland"
+      ]
+    },
+    {
+      "code": "sy",
+      "name": "Syria",
+      "playlists": [
+        "iptv-org:countries/sy"
+      ]
+    },
+    {
+      "code": "tw",
+      "name": "Taiwan",
+      "playlists": [
+        "iptv-org:countries/tw",
+        "free-tv:taiwan"
+      ]
+    },
+    {
+      "code": "tj",
+      "name": "Tajikistan",
+      "playlists": [
+        "iptv-org:countries/tj"
+      ]
+    },
+    {
+      "code": "tz",
+      "name": "Tanzania",
+      "playlists": [
+        "iptv-org:countries/tz"
+      ]
+    },
+    {
+      "code": "th",
+      "name": "Thailand",
+      "playlists": [
+        "iptv-org:countries/th"
+      ]
+    },
+    {
+      "code": "tg",
+      "name": "Togo",
+      "playlists": [
+        "iptv-org:countries/tg"
+      ]
+    },
+    {
+      "code": "tt",
+      "name": "Trinidad and Tobago",
+      "playlists": [
+        "iptv-org:countries/tt",
+        "free-tv:trinidad"
+      ]
+    },
+    {
+      "code": "tn",
+      "name": "Tunisia",
+      "playlists": [
+        "iptv-org:countries/tn"
+      ]
+    },
+    {
+      "code": "tr",
+      "name": "Türkiye",
+      "playlists": [
+        "iptv-org:countries/tr",
+        "free-tv:turkey"
+      ]
+    },
+    {
+      "code": "tm",
+      "name": "Turkmenistan",
+      "playlists": [
+        "iptv-org:countries/tm",
+        "free-tv:turkmenistan"
+      ]
+    },
+    {
+      "code": "ug",
+      "name": "Uganda",
+      "playlists": [
+        "iptv-org:countries/ug"
+      ]
+    },
+    {
+      "code": "ua",
+      "name": "Ukraine",
+      "playlists": [
+        "iptv-org:countries/ua",
+        "free-tv:ukraine"
+      ]
+    },
+    {
+      "code": "ae",
+      "name": "United Arab Emirates",
+      "playlists": [
+        "iptv-org:countries/ae",
+        "free-tv:united_arab_emirates"
+      ]
+    },
+    {
+      "code": "uk",
+      "name": "United Kingdom",
+      "playlists": [
+        "iptv-org:countries/uk",
+        "free-tv:uk"
+      ]
+    },
+    {
+      "code": "us",
+      "name": "United States",
+      "playlists": [
+        "iptv-org:countries/us",
+        "free-tv:usa",
+        "free-tv:usa_vod"
+      ]
+    },
+    {
+      "code": "uy",
+      "name": "Uruguay",
+      "playlists": [
+        "iptv-org:countries/uy"
+      ]
+    },
+    {
+      "code": "uz",
+      "name": "Uzbekistan",
+      "playlists": [
+        "iptv-org:countries/uz"
+      ]
+    },
+    {
+      "code": "va",
+      "name": "Vatican City",
+      "playlists": [
+        "iptv-org:countries/va"
+      ]
+    },
+    {
+      "code": "ve",
+      "name": "Venezuela",
+      "playlists": [
+        "iptv-org:countries/ve",
+        "free-tv:venezuela"
+      ]
+    },
+    {
+      "code": "vn",
+      "name": "Vietnam",
+      "playlists": [
+        "iptv-org:countries/vn"
+      ]
+    },
+    {
+      "code": "eh",
+      "name": "Western Sahara",
+      "playlists": [
+        "iptv-org:countries/eh"
+      ]
+    },
+    {
+      "code": "ye",
+      "name": "Yemen",
+      "playlists": [
+        "iptv-org:countries/ye"
+      ]
+    },
+    {
+      "code": "zw",
+      "name": "Zimbabwe",
+      "playlists": [
+        "iptv-org:countries/zw"
+      ]
+    },
+    {
+      "code": "undefined",
+      "name": "Undefined",
+      "playlists": [
+        "iptv-org:countries/undefined"
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "code": "animation",
+      "name": "Animation",
+      "playlists": [
+        "iptv-org:categories/animation"
+      ]
+    },
+    {
+      "code": "auto",
+      "name": "Auto",
+      "playlists": [
+        "iptv-org:categories/auto"
+      ]
+    },
+    {
+      "code": "business",
+      "name": "Business",
+      "playlists": [
+        "iptv-org:categories/business"
+      ]
+    },
+    {
+      "code": "classic",
+      "name": "Classic",
+      "playlists": [
+        "iptv-org:categories/classic"
+      ]
+    },
+    {
+      "code": "comedy",
+      "name": "Comedy",
+      "playlists": [
+        "iptv-org:categories/comedy"
+      ]
+    },
+    {
+      "code": "cooking",
+      "name": "Cooking",
+      "playlists": [
+        "iptv-org:categories/cooking"
+      ]
+    },
+    {
+      "code": "culture",
+      "name": "Culture",
+      "playlists": [
+        "iptv-org:categories/culture"
+      ]
+    },
+    {
+      "code": "documentary",
+      "name": "Documentary",
+      "playlists": [
+        "iptv-org:categories/documentary",
+        "free-tv:zz_documentaries_ar",
+        "free-tv:zz_documentaries_en"
+      ]
+    },
+    {
+      "code": "education",
+      "name": "Education",
+      "playlists": [
+        "iptv-org:categories/education"
+      ]
+    },
+    {
+      "code": "entertainment",
+      "name": "Entertainment",
+      "playlists": [
+        "iptv-org:categories/entertainment",
+        "free-tv:zz_vod_it"
+      ]
+    },
+    {
+      "code": "family",
+      "name": "Family",
+      "playlists": [
+        "iptv-org:categories/family"
+      ]
+    },
+    {
+      "code": "general",
+      "name": "General",
+      "playlists": [
+        "iptv-org:categories/general"
+      ]
+    },
+    {
+      "code": "interactive",
+      "name": "Interactive",
+      "playlists": [
+        "iptv-org:categories/interactive"
+      ]
+    },
+    {
+      "code": "kids",
+      "name": "Kids",
+      "playlists": [
+        "iptv-org:categories/kids"
+      ]
+    },
+    {
+      "code": "legislative",
+      "name": "Legislative",
+      "playlists": [
+        "iptv-org:categories/legislative"
+      ]
+    },
+    {
+      "code": "lifestyle",
+      "name": "Lifestyle",
+      "playlists": [
+        "iptv-org:categories/lifestyle"
+      ]
+    },
+    {
+      "code": "movies",
+      "name": "Movies",
+      "playlists": [
+        "iptv-org:categories/movies",
+        "free-tv:zz_movies"
+      ]
+    },
+    {
+      "code": "music",
+      "name": "Music",
+      "playlists": [
+        "iptv-org:categories/music",
+        "free-tv:zz_music_en"
+      ]
+    },
+    {
+      "code": "news",
+      "name": "News",
+      "playlists": [
+        "iptv-org:categories/news",
+        "free-tv:zz_news_ar",
+        "free-tv:zz_news_en",
+        "free-tv:zz_news_es"
+      ]
+    },
+    {
+      "code": "outdoor",
+      "name": "Outdoor",
+      "playlists": [
+        "iptv-org:categories/outdoor"
+      ]
+    },
+    {
+      "code": "public",
+      "name": "Public",
+      "playlists": [
+        "iptv-org:categories/public"
+      ]
+    },
+    {
+      "code": "relax",
+      "name": "Relax",
+      "playlists": [
+        "iptv-org:categories/relax"
+      ]
+    },
+    {
+      "code": "religious",
+      "name": "Religious",
+      "playlists": [
+        "iptv-org:categories/religious"
+      ]
+    },
+    {
+      "code": "science",
+      "name": "Science",
+      "playlists": [
+        "iptv-org:categories/science"
+      ]
+    },
+    {
+      "code": "series",
+      "name": "Series",
+      "playlists": [
+        "iptv-org:categories/series"
+      ]
+    },
+    {
+      "code": "shop",
+      "name": "Shop",
+      "playlists": [
+        "iptv-org:categories/shop"
+      ]
+    },
+    {
+      "code": "sports",
+      "name": "Sports",
+      "playlists": [
+        "iptv-org:categories/sports"
+      ]
+    },
+    {
+      "code": "travel",
+      "name": "Travel",
+      "playlists": [
+        "iptv-org:categories/travel"
+      ]
+    },
+    {
+      "code": "weather",
+      "name": "Weather",
+      "playlists": [
+        "iptv-org:categories/weather"
+      ]
+    },
+    {
+      "code": "woman",
+      "name": "Woman",
+      "playlists": [
+        "iptv-org:categories/woman"
+      ]
+    },
+    {
+      "code": "undefined",
+      "name": "Undefined",
+      "playlists": [
+        "iptv-org:categories/undefined"
+      ]
+    }
+  ],
+  "regions": [
+    {
+      "code": "afr",
+      "name": "Africa",
+      "playlists": [
+        "iptv-org:regions/afr"
+      ]
+    },
+    {
+      "code": "amer",
+      "name": "Americas",
+      "playlists": [
+        "iptv-org:regions/amer"
+      ]
+    },
+    {
+      "code": "arab",
+      "name": "Arab world",
+      "playlists": [
+        "iptv-org:regions/arab"
+      ]
+    },
+    {
+      "code": "asia",
+      "name": "Asia",
+      "playlists": [
+        "iptv-org:regions/asia"
+      ]
+    },
+    {
+      "code": "apac",
+      "name": "Asia-Pacific",
+      "playlists": [
+        "iptv-org:regions/apac"
+      ]
+    },
+    {
+      "code": "asean",
+      "name": "Association of Southeast Asian Nations",
+      "playlists": [
+        "iptv-org:regions/asean"
+      ]
+    },
+    {
+      "code": "balkan",
+      "name": "Balkan",
+      "playlists": [
+        "iptv-org:regions/balkan"
+      ]
+    },
+    {
+      "code": "benelux",
+      "name": "Benelux",
+      "playlists": [
+        "iptv-org:regions/benelux"
+      ]
+    },
+    {
+      "code": "carib",
+      "name": "Caribbean",
+      "playlists": [
+        "iptv-org:regions/carib"
+      ]
+    },
+    {
+      "code": "cenamer",
+      "name": "Central America",
+      "playlists": [
+        "iptv-org:regions/cenamer"
+      ]
+    },
+    {
+      "code": "cee",
+      "name": "Central and Eastern Europe",
+      "playlists": [
+        "iptv-org:regions/cee"
+      ]
+    },
+    {
+      "code": "cas",
+      "name": "Central Asia",
+      "playlists": [
+        "iptv-org:regions/cas"
+      ]
+    },
+    {
+      "code": "ceu",
+      "name": "Central Europe",
+      "playlists": [
+        "iptv-org:regions/ceu"
+      ]
+    },
+    {
+      "code": "cis",
+      "name": "Commonwealth of Independent States",
+      "playlists": [
+        "iptv-org:regions/cis"
+      ]
+    },
+    {
+      "code": "eaf",
+      "name": "East Africa",
+      "playlists": [
+        "iptv-org:regions/eaf"
+      ]
+    },
+    {
+      "code": "eas",
+      "name": "East Asia",
+      "playlists": [
+        "iptv-org:regions/eas"
+      ]
+    },
+    {
+      "code": "eur",
+      "name": "Europe",
+      "playlists": [
+        "iptv-org:regions/eur"
+      ]
+    },
+    {
+      "code": "emea",
+      "name": "Europe, the Middle East and Africa",
+      "playlists": [
+        "iptv-org:regions/emea"
+      ]
+    },
+    {
+      "code": "eu",
+      "name": "European Union",
+      "playlists": [
+        "iptv-org:regions/eu"
+      ]
+    },
+    {
+      "code": "gcc",
+      "name": "Gulf Cooperation Council",
+      "playlists": [
+        "iptv-org:regions/gcc"
+      ]
+    },
+    {
+      "code": "hispam",
+      "name": "Hispanic America",
+      "playlists": [
+        "iptv-org:regions/hispam"
+      ]
+    },
+    {
+      "code": "latam",
+      "name": "Latin America",
+      "playlists": [
+        "iptv-org:regions/latam"
+      ]
+    },
+    {
+      "code": "lac",
+      "name": "Latin America and the Caribbean",
+      "playlists": [
+        "iptv-org:regions/lac"
+      ]
+    },
+    {
+      "code": "maghreb",
+      "name": "Maghreb",
+      "playlists": [
+        "iptv-org:regions/maghreb"
+      ]
+    },
+    {
+      "code": "mideast",
+      "name": "Middle East",
+      "playlists": [
+        "iptv-org:regions/mideast"
+      ]
+    },
+    {
+      "code": "mena",
+      "name": "Middle East and North Africa",
+      "playlists": [
+        "iptv-org:regions/mena"
+      ]
+    },
+    {
+      "code": "nord",
+      "name": "Nordics",
+      "playlists": [
+        "iptv-org:regions/nord"
+      ]
+    },
+    {
+      "code": "noram",
+      "name": "North America",
+      "playlists": [
+        "iptv-org:regions/noram"
+      ]
+    },
+    {
+      "code": "nam",
+      "name": "Northern America",
+      "playlists": [
+        "iptv-org:regions/nam"
+      ]
+    },
+    {
+      "code": "neu",
+      "name": "Northern Europe",
+      "playlists": [
+        "iptv-org:regions/neu"
+      ]
+    },
+    {
+      "code": "oce",
+      "name": "Oceania",
+      "playlists": [
+        "iptv-org:regions/oce"
+      ]
+    },
+    {
+      "code": "southam",
+      "name": "South America",
+      "playlists": [
+        "iptv-org:regions/southam"
+      ]
+    },
+    {
+      "code": "sas",
+      "name": "South Asia",
+      "playlists": [
+        "iptv-org:regions/sas"
+      ]
+    },
+    {
+      "code": "sea",
+      "name": "Southeast Asia",
+      "playlists": [
+        "iptv-org:regions/sea"
+      ]
+    },
+    {
+      "code": "saf",
+      "name": "Southern Africa",
+      "playlists": [
+        "iptv-org:regions/saf"
+      ]
+    },
+    {
+      "code": "ser",
+      "name": "Southern Europe",
+      "playlists": [
+        "iptv-org:regions/ser"
+      ]
+    },
+    {
+      "code": "ssa",
+      "name": "Sub-Saharan Africa",
+      "playlists": [
+        "iptv-org:regions/ssa"
+      ]
+    },
+    {
+      "code": "un",
+      "name": "United Nations",
+      "playlists": [
+        "iptv-org:regions/un"
+      ]
+    },
+    {
+      "code": "waf",
+      "name": "West Africa",
+      "playlists": [
+        "iptv-org:regions/waf"
+      ]
+    },
+    {
+      "code": "was",
+      "name": "West Asia",
+      "playlists": [
+        "iptv-org:regions/was"
+      ]
+    },
+    {
+      "code": "wer",
+      "name": "Western Europe",
+      "playlists": [
+        "iptv-org:regions/wer"
+      ]
+    },
+    {
+      "code": "ww",
+      "name": "Worldwide",
+      "playlists": [
+        "iptv-org:regions/ww"
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "code": "abk",
+      "name": "Abkhazian",
+      "playlists": [
+        "iptv-org:languages/abk"
+      ]
+    },
+    {
+      "code": "ach",
+      "name": "Acoli",
+      "playlists": [
+        "iptv-org:languages/ach"
+      ]
+    },
+    {
+      "code": "adh",
+      "name": "Adhola",
+      "playlists": [
+        "iptv-org:languages/adh"
+      ]
+    },
+    {
+      "code": "afg",
+      "name": "Afghan Sign Language",
+      "playlists": [
+        "iptv-org:languages/afg"
+      ]
+    },
+    {
+      "code": "afr",
+      "name": "Afrikaans",
+      "playlists": [
+        "iptv-org:languages/afr"
+      ]
+    },
+    {
+      "code": "aho",
+      "name": "Ahom",
+      "playlists": [
+        "iptv-org:languages/aho"
+      ]
+    },
+    {
+      "code": "sqi",
+      "name": "Albanian",
+      "playlists": [
+        "iptv-org:languages/sqi"
+      ]
+    },
+    {
+      "code": "asp",
+      "name": "Algerian Sign Language",
+      "playlists": [
+        "iptv-org:languages/asp"
+      ]
+    },
+    {
+      "code": "alz",
+      "name": "Alur",
+      "playlists": [
+        "iptv-org:languages/alz"
+      ]
+    },
+    {
+      "code": "amh",
+      "name": "Amharic",
+      "playlists": [
+        "iptv-org:languages/amh"
+      ]
+    },
+    {
+      "code": "ara",
+      "name": "Arabic",
+      "playlists": [
+        "iptv-org:languages/ara"
+      ]
+    },
+    {
+      "code": "hye",
+      "name": "Armenian",
+      "playlists": [
+        "iptv-org:languages/hye"
+      ]
+    },
+    {
+      "code": "asm",
+      "name": "Assamese",
+      "playlists": [
+        "iptv-org:languages/asm"
+      ]
+    },
+    {
+      "code": "aii",
+      "name": "Assyrian Neo-Aramaic",
+      "playlists": [
+        "iptv-org:languages/aii"
+      ]
+    },
+    {
+      "code": "ayb",
+      "name": "Ayizo Gbe",
+      "playlists": [
+        "iptv-org:languages/ayb"
+      ]
+    },
+    {
+      "code": "aym",
+      "name": "Aymara",
+      "playlists": [
+        "iptv-org:languages/aym"
+      ]
+    },
+    {
+      "code": "aze",
+      "name": "Azerbaijani",
+      "playlists": [
+        "iptv-org:languages/aze"
+      ]
+    },
+    {
+      "code": "bba",
+      "name": "Baatonum",
+      "playlists": [
+        "iptv-org:languages/bba"
+      ]
+    },
+    {
+      "code": "bam",
+      "name": "Bambara",
+      "playlists": [
+        "iptv-org:languages/bam"
+      ]
+    },
+    {
+      "code": "bak",
+      "name": "Bashkir",
+      "playlists": [
+        "iptv-org:languages/bak"
+      ]
+    },
+    {
+      "code": "eus",
+      "name": "Basque",
+      "playlists": [
+        "iptv-org:languages/eus"
+      ]
+    },
+    {
+      "code": "bel",
+      "name": "Belarusian",
+      "playlists": [
+        "iptv-org:languages/bel"
+      ]
+    },
+    {
+      "code": "ben",
+      "name": "Bengali",
+      "playlists": [
+        "iptv-org:languages/ben"
+      ]
+    },
+    {
+      "code": "bho",
+      "name": "Bhojpuri",
+      "playlists": [
+        "iptv-org:languages/bho"
+      ]
+    },
+    {
+      "code": "bib",
+      "name": "Bisa",
+      "playlists": [
+        "iptv-org:languages/bib"
+      ]
+    },
+    {
+      "code": "bos",
+      "name": "Bosnian",
+      "playlists": [
+        "iptv-org:languages/bos"
+      ]
+    },
+    {
+      "code": "box",
+      "name": "Buamu",
+      "playlists": [
+        "iptv-org:languages/box"
+      ]
+    },
+    {
+      "code": "bul",
+      "name": "Bulgarian",
+      "playlists": [
+        "iptv-org:languages/bul"
+      ]
+    },
+    {
+      "code": "mya",
+      "name": "Burmese",
+      "playlists": [
+        "iptv-org:languages/mya"
+      ]
+    },
+    {
+      "code": "cat",
+      "name": "Catalan",
+      "playlists": [
+        "iptv-org:languages/cat"
+      ]
+    },
+    {
+      "code": "ceb",
+      "name": "Cebuano",
+      "playlists": [
+        "iptv-org:languages/ceb"
+      ]
+    },
+    {
+      "code": "tzm",
+      "name": "Central Atlas Tamazight",
+      "playlists": [
+        "iptv-org:languages/tzm"
+      ]
+    },
+    {
+      "code": "ckb",
+      "name": "Central Kurdish",
+      "playlists": [
+        "iptv-org:languages/ckb"
+      ]
+    },
+    {
+      "code": "nya",
+      "name": "Chewa",
+      "playlists": [
+        "iptv-org:languages/nya"
+      ]
+    },
+    {
+      "code": "hne",
+      "name": "Chhattisgarhi",
+      "playlists": [
+        "iptv-org:languages/hne"
+      ]
+    },
+    {
+      "code": "cgg",
+      "name": "Chiga",
+      "playlists": [
+        "iptv-org:languages/cgg"
+      ]
+    },
+    {
+      "code": "zho",
+      "name": "Chinese",
+      "playlists": [
+        "iptv-org:languages/zho"
+      ]
+    },
+    {
+      "code": "hrv",
+      "name": "Croatian",
+      "playlists": [
+        "iptv-org:languages/hrv"
+      ]
+    },
+    {
+      "code": "ces",
+      "name": "Czech",
+      "playlists": [
+        "iptv-org:languages/ces"
+      ]
+    },
+    {
+      "code": "dan",
+      "name": "Danish",
+      "playlists": [
+        "iptv-org:languages/dan"
+      ]
+    },
+    {
+      "code": "prd",
+      "name": "Dari (Parsi)",
+      "playlists": [
+        "iptv-org:languages/prd"
+      ]
+    },
+    {
+      "code": "div",
+      "name": "Dhivehi",
+      "playlists": [
+        "iptv-org:languages/div"
+      ]
+    },
+    {
+      "code": "luo",
+      "name": "Dholuo",
+      "playlists": [
+        "iptv-org:languages/luo"
+      ]
+    },
+    {
+      "code": "zza",
+      "name": "Dimili",
+      "playlists": [
+        "iptv-org:languages/zza"
+      ]
+    },
+    {
+      "code": "nld",
+      "name": "Dutch",
+      "playlists": [
+        "iptv-org:languages/nld"
+      ]
+    },
+    {
+      "code": "dyu",
+      "name": "Dyula",
+      "playlists": [
+        "iptv-org:languages/dyu"
+      ]
+    },
+    {
+      "code": "arz",
+      "name": "Egyptian Arabic",
+      "playlists": [
+        "iptv-org:languages/arz"
+      ]
+    },
+    {
+      "code": "eng",
+      "name": "English",
+      "playlists": [
+        "iptv-org:languages/eng"
+      ]
+    },
+    {
+      "code": "est",
+      "name": "Estonian",
+      "playlists": [
+        "iptv-org:languages/est"
+      ]
+    },
+    {
+      "code": "ewe",
+      "name": "Ewe",
+      "playlists": [
+        "iptv-org:languages/ewe"
+      ]
+    },
+    {
+      "code": "far",
+      "name": "Fataleka",
+      "playlists": [
+        "iptv-org:languages/far"
+      ]
+    },
+    {
+      "code": "fil",
+      "name": "Filipino",
+      "playlists": [
+        "iptv-org:languages/fil"
+      ]
+    },
+    {
+      "code": "fin",
+      "name": "Finnish",
+      "playlists": [
+        "iptv-org:languages/fin"
+      ]
+    },
+    {
+      "code": "fon",
+      "name": "Fon",
+      "playlists": [
+        "iptv-org:languages/fon"
+      ]
+    },
+    {
+      "code": "fra",
+      "name": "French",
+      "playlists": [
+        "iptv-org:languages/fra"
+      ]
+    },
+    {
+      "code": "ful",
+      "name": "Fulah",
+      "playlists": [
+        "iptv-org:languages/ful"
+      ]
+    },
+    {
+      "code": "gla",
+      "name": "Gaelic",
+      "playlists": [
+        "iptv-org:languages/gla"
+      ]
+    },
+    {
+      "code": "glg",
+      "name": "Galician",
+      "playlists": [
+        "iptv-org:languages/glg"
+      ]
+    },
+    {
+      "code": "lug",
+      "name": "Ganda",
+      "playlists": [
+        "iptv-org:languages/lug"
+      ]
+    },
+    {
+      "code": "gej",
+      "name": "Gen",
+      "playlists": [
+        "iptv-org:languages/gej"
+      ]
+    },
+    {
+      "code": "kat",
+      "name": "Georgian",
+      "playlists": [
+        "iptv-org:languages/kat"
+      ]
+    },
+    {
+      "code": "deu",
+      "name": "German",
+      "playlists": [
+        "iptv-org:languages/deu"
+      ]
+    },
+    {
+      "code": "kik",
+      "name": "Gikuyu",
+      "playlists": [
+        "iptv-org:languages/kik"
+      ]
+    },
+    {
+      "code": "gom",
+      "name": "Goan Konkani",
+      "playlists": [
+        "iptv-org:languages/gom"
+      ]
+    },
+    {
+      "code": "gux",
+      "name": "Gourmanchéma",
+      "playlists": [
+        "iptv-org:languages/gux"
+      ]
+    },
+    {
+      "code": "ell",
+      "name": "Greek",
+      "playlists": [
+        "iptv-org:languages/ell"
+      ]
+    },
+    {
+      "code": "gcf",
+      "name": "Guadeloupean Creole French",
+      "playlists": [
+        "iptv-org:languages/gcf"
+      ]
+    },
+    {
+      "code": "grn",
+      "name": "Guarani",
+      "playlists": [
+        "iptv-org:languages/grn"
+      ]
+    },
+    {
+      "code": "guj",
+      "name": "Gujarati",
+      "playlists": [
+        "iptv-org:languages/guj"
+      ]
+    },
+    {
+      "code": "guw",
+      "name": "Gun",
+      "playlists": [
+        "iptv-org:languages/guw"
+      ]
+    },
+    {
+      "code": "hat",
+      "name": "Haitian",
+      "playlists": [
+        "iptv-org:languages/hat"
+      ]
+    },
+    {
+      "code": "hau",
+      "name": "Hausa",
+      "playlists": [
+        "iptv-org:languages/hau"
+      ]
+    },
+    {
+      "code": "heb",
+      "name": "Hebrew",
+      "playlists": [
+        "iptv-org:languages/heb"
+      ]
+    },
+    {
+      "code": "hin",
+      "name": "Hindi",
+      "playlists": [
+        "iptv-org:languages/hin"
+      ]
+    },
+    {
+      "code": "hmo",
+      "name": "Hiri Motu",
+      "playlists": [
+        "iptv-org:languages/hmo"
+      ]
+    },
+    {
+      "code": "hmn",
+      "name": "Hmong",
+      "playlists": [
+        "iptv-org:languages/hmn"
+      ]
+    },
+    {
+      "code": "czh",
+      "name": "Huizhou Chinese",
+      "playlists": [
+        "iptv-org:languages/czh"
+      ]
+    },
+    {
+      "code": "hun",
+      "name": "Hungarian",
+      "playlists": [
+        "iptv-org:languages/hun"
+      ]
+    },
+    {
+      "code": "isl",
+      "name": "Icelandic",
+      "playlists": [
+        "iptv-org:languages/isl"
+      ]
+    },
+    {
+      "code": "ind",
+      "name": "Indonesian",
+      "playlists": [
+        "iptv-org:languages/ind"
+      ]
+    },
+    {
+      "code": "iku",
+      "name": "Inuktitut",
+      "playlists": [
+        "iptv-org:languages/iku"
+      ]
+    },
+    {
+      "code": "gle",
+      "name": "Irish",
+      "playlists": [
+        "iptv-org:languages/gle"
+      ]
+    },
+    {
+      "code": "its",
+      "name": "Isekiri",
+      "playlists": [
+        "iptv-org:languages/its"
+      ]
+    },
+    {
+      "code": "icr",
+      "name": "Islander Creole English",
+      "playlists": [
+        "iptv-org:languages/icr"
+      ]
+    },
+    {
+      "code": "ita",
+      "name": "Italian",
+      "playlists": [
+        "iptv-org:languages/ita"
+      ]
+    },
+    {
+      "code": "jad",
+      "name": "Jahanka",
+      "playlists": [
+        "iptv-org:languages/jad"
+      ]
+    },
+    {
+      "code": "jpn",
+      "name": "Japanese",
+      "playlists": [
+        "iptv-org:languages/jpn"
+      ]
+    },
+    {
+      "code": "jav",
+      "name": "Javanese",
+      "playlists": [
+        "iptv-org:languages/jav"
+      ]
+    },
+    {
+      "code": "kbp",
+      "name": "Kabiyè",
+      "playlists": [
+        "iptv-org:languages/kbp"
+      ]
+    },
+    {
+      "code": "kab",
+      "name": "Kabyle",
+      "playlists": [
+        "iptv-org:languages/kab"
+      ]
+    },
+    {
+      "code": "kan",
+      "name": "Kannada",
+      "playlists": [
+        "iptv-org:languages/kan"
+      ]
+    },
+    {
+      "code": "pam",
+      "name": "Kapampangan",
+      "playlists": [
+        "iptv-org:languages/pam"
+      ]
+    },
+    {
+      "code": "kaz",
+      "name": "Kazakh",
+      "playlists": [
+        "iptv-org:languages/kaz"
+      ]
+    },
+    {
+      "code": "khm",
+      "name": "Khmer",
+      "playlists": [
+        "iptv-org:languages/khm"
+      ]
+    },
+    {
+      "code": "kmz",
+      "name": "Khorasani Turkish",
+      "playlists": [
+        "iptv-org:languages/kmz"
+      ]
+    },
+    {
+      "code": "kin",
+      "name": "Kinyarwanda",
+      "playlists": [
+        "iptv-org:languages/kin"
+      ]
+    },
+    {
+      "code": "kir",
+      "name": "Kirghiz",
+      "playlists": [
+        "iptv-org:languages/kir"
+      ]
+    },
+    {
+      "code": "mkw",
+      "name": "Kituba (Congo)",
+      "playlists": [
+        "iptv-org:languages/mkw"
+      ]
+    },
+    {
+      "code": "bbo",
+      "name": "Konabéré",
+      "playlists": [
+        "iptv-org:languages/bbo"
+      ]
+    },
+    {
+      "code": "kon",
+      "name": "Kongo",
+      "playlists": [
+        "iptv-org:languages/kon"
+      ]
+    },
+    {
+      "code": "kok",
+      "name": "Konkani (macrolanguage)",
+      "playlists": [
+        "iptv-org:languages/kok"
+      ]
+    },
+    {
+      "code": "koo",
+      "name": "Konzo",
+      "playlists": [
+        "iptv-org:languages/koo"
+      ]
+    },
+    {
+      "code": "kor",
+      "name": "Korean",
+      "playlists": [
+        "iptv-org:languages/kor"
+      ]
+    },
+    {
+      "code": "kdi",
+      "name": "Kumam",
+      "playlists": [
+        "iptv-org:languages/kdi"
+      ]
+    },
+    {
+      "code": "kur",
+      "name": "Kurdish",
+      "playlists": [
+        "iptv-org:languages/kur"
+      ]
+    },
+    {
+      "code": "laj",
+      "name": "Lango (Uganda)",
+      "playlists": [
+        "iptv-org:languages/laj"
+      ]
+    },
+    {
+      "code": "lao",
+      "name": "Lao",
+      "playlists": [
+        "iptv-org:languages/lao"
+      ]
+    },
+    {
+      "code": "lat",
+      "name": "Latin",
+      "playlists": [
+        "iptv-org:languages/lat"
+      ]
+    },
+    {
+      "code": "lav",
+      "name": "Latvian",
+      "playlists": [
+        "iptv-org:languages/lav"
+      ]
+    },
+    {
+      "code": "ltz",
+      "name": "Letzeburgesch",
+      "playlists": [
+        "iptv-org:languages/ltz"
+      ]
+    },
+    {
+      "code": "lin",
+      "name": "Lingala",
+      "playlists": [
+        "iptv-org:languages/lin"
+      ]
+    },
+    {
+      "code": "lit",
+      "name": "Lithuanian",
+      "playlists": [
+        "iptv-org:languages/lit"
+      ]
+    },
+    {
+      "code": "lob",
+      "name": "Lobi",
+      "playlists": [
+        "iptv-org:languages/lob"
+      ]
+    },
+    {
+      "code": "lua",
+      "name": "Luba-Lulua",
+      "playlists": [
+        "iptv-org:languages/lua"
+      ]
+    },
+    {
+      "code": "lus",
+      "name": "Lushai",
+      "playlists": [
+        "iptv-org:languages/lus"
+      ]
+    },
+    {
+      "code": "lee",
+      "name": "Lyélé",
+      "playlists": [
+        "iptv-org:languages/lee"
+      ]
+    },
+    {
+      "code": "mkd",
+      "name": "Macedonian",
+      "playlists": [
+        "iptv-org:languages/mkd"
+      ]
+    },
+    {
+      "code": "mai",
+      "name": "Maithili",
+      "playlists": [
+        "iptv-org:languages/mai"
+      ]
+    },
+    {
+      "code": "mak",
+      "name": "Makasar",
+      "playlists": [
+        "iptv-org:languages/mak"
+      ]
+    },
+    {
+      "code": "msa",
+      "name": "Malay",
+      "playlists": [
+        "iptv-org:languages/msa"
+      ]
+    },
+    {
+      "code": "mal",
+      "name": "Malayalam",
+      "playlists": [
+        "iptv-org:languages/mal"
+      ]
+    },
+    {
+      "code": "mlt",
+      "name": "Maltese",
+      "playlists": [
+        "iptv-org:languages/mlt"
+      ]
+    },
+    {
+      "code": "cmn",
+      "name": "Mandarin Chinese",
+      "playlists": [
+        "iptv-org:languages/cmn"
+      ]
+    },
+    {
+      "code": "mnk",
+      "name": "Mandinka",
+      "playlists": [
+        "iptv-org:languages/mnk"
+      ]
+    },
+    {
+      "code": "mri",
+      "name": "Maori",
+      "playlists": [
+        "iptv-org:languages/mri"
+      ]
+    },
+    {
+      "code": "mar",
+      "name": "Marathi",
+      "playlists": [
+        "iptv-org:languages/mar"
+      ]
+    },
+    {
+      "code": "rkm",
+      "name": "Marka",
+      "playlists": [
+        "iptv-org:languages/rkm"
+      ]
+    },
+    {
+      "code": "stj",
+      "name": "Matya Samo",
+      "playlists": [
+        "iptv-org:languages/stj"
+      ]
+    },
+    {
+      "code": "sym",
+      "name": "Maya Samo",
+      "playlists": [
+        "iptv-org:languages/sym"
+      ]
+    },
+    {
+      "code": "nan",
+      "name": "Min Nan Chinese",
+      "playlists": [
+        "iptv-org:languages/nan"
+      ]
+    },
+    {
+      "code": "mon",
+      "name": "Mongolian",
+      "playlists": [
+        "iptv-org:languages/mon"
+      ]
+    },
+    {
+      "code": "cnr",
+      "name": "Montenegrin",
+      "playlists": [
+        "iptv-org:languages/cnr"
+      ]
+    },
+    {
+      "code": "xms",
+      "name": "Moroccan Sign Language",
+      "playlists": [
+        "iptv-org:languages/xms"
+      ]
+    },
+    {
+      "code": "mos",
+      "name": "Mossi",
+      "playlists": [
+        "iptv-org:languages/mos"
+      ]
+    },
+    {
+      "code": "nep",
+      "name": "Nepali",
+      "playlists": [
+        "iptv-org:languages/nep"
+      ]
+    },
+    {
+      "code": "dgi",
+      "name": "Northern Dagara",
+      "playlists": [
+        "iptv-org:languages/dgi"
+      ]
+    },
+    {
+      "code": "nor",
+      "name": "Norwegian",
+      "playlists": [
+        "iptv-org:languages/nor"
+      ]
+    },
+    {
+      "code": "nyn",
+      "name": "Nyankole",
+      "playlists": [
+        "iptv-org:languages/nyn"
+      ]
+    },
+    {
+      "code": "nyo",
+      "name": "Nyoro",
+      "playlists": [
+        "iptv-org:languages/nyo"
+      ]
+    },
+    {
+      "code": "ory",
+      "name": "Odia",
+      "playlists": [
+        "iptv-org:languages/ory"
+      ]
+    },
+    {
+      "code": "ori",
+      "name": "Oriya (macrolanguage)",
+      "playlists": [
+        "iptv-org:languages/ori"
+      ]
+    },
+    {
+      "code": "pan",
+      "name": "Panjabi",
+      "playlists": [
+        "iptv-org:languages/pan"
+      ]
+    },
+    {
+      "code": "pap",
+      "name": "Papiamento",
+      "playlists": [
+        "iptv-org:languages/pap"
+      ]
+    },
+    {
+      "code": "gug",
+      "name": "Paraguayan Guaraní",
+      "playlists": [
+        "iptv-org:languages/gug"
+      ]
+    },
+    {
+      "code": "pus",
+      "name": "Pashto",
+      "playlists": [
+        "iptv-org:languages/pus"
+      ]
+    },
+    {
+      "code": "fas",
+      "name": "Persian",
+      "playlists": [
+        "iptv-org:languages/fas"
+      ]
+    },
+    {
+      "code": "pol",
+      "name": "Polish",
+      "playlists": [
+        "iptv-org:languages/pol"
+      ]
+    },
+    {
+      "code": "por",
+      "name": "Portuguese",
+      "playlists": [
+        "iptv-org:languages/por"
+      ]
+    },
+    {
+      "code": "fuc",
+      "name": "Pulaar",
+      "playlists": [
+        "iptv-org:languages/fuc"
+      ]
+    },
+    {
+      "code": "que",
+      "name": "Quechua",
+      "playlists": [
+        "iptv-org:languages/que"
+      ]
+    },
+    {
+      "code": "ron",
+      "name": "Romanian",
+      "playlists": [
+        "iptv-org:languages/ron"
+      ]
+    },
+    {
+      "code": "rom",
+      "name": "Romany",
+      "playlists": [
+        "iptv-org:languages/rom"
+      ]
+    },
+    {
+      "code": "run",
+      "name": "Rundi",
+      "playlists": [
+        "iptv-org:languages/run"
+      ]
+    },
+    {
+      "code": "rus",
+      "name": "Russian",
+      "playlists": [
+        "iptv-org:languages/rus"
+      ]
+    },
+    {
+      "code": "acf",
+      "name": "Saint Lucian Creole French",
+      "playlists": [
+        "iptv-org:languages/acf"
+      ]
+    },
+    {
+      "code": "smo",
+      "name": "Samoan",
+      "playlists": [
+        "iptv-org:languages/smo"
+      ]
+    },
+    {
+      "code": "sat",
+      "name": "Santali",
+      "playlists": [
+        "iptv-org:languages/sat"
+      ]
+    },
+    {
+      "code": "srp",
+      "name": "Serbian",
+      "playlists": [
+        "iptv-org:languages/srp"
+      ]
+    },
+    {
+      "code": "ser",
+      "name": "Serrano",
+      "playlists": [
+        "iptv-org:languages/ser"
+      ]
+    },
+    {
+      "code": "scn",
+      "name": "Sicilian",
+      "playlists": [
+        "iptv-org:languages/scn"
+      ]
+    },
+    {
+      "code": "snd",
+      "name": "Sindhi",
+      "playlists": [
+        "iptv-org:languages/snd"
+      ]
+    },
+    {
+      "code": "sin",
+      "name": "Sinhala",
+      "playlists": [
+        "iptv-org:languages/sin"
+      ]
+    },
+    {
+      "code": "slk",
+      "name": "Slovak",
+      "playlists": [
+        "iptv-org:languages/slk"
+      ]
+    },
+    {
+      "code": "slv",
+      "name": "Slovenian",
+      "playlists": [
+        "iptv-org:languages/slv"
+      ]
+    },
+    {
+      "code": "som",
+      "name": "Somali",
+      "playlists": [
+        "iptv-org:languages/som"
+      ]
+    },
+    {
+      "code": "sfs",
+      "name": "South African Sign Language",
+      "playlists": [
+        "iptv-org:languages/sfs"
+      ]
+    },
+    {
+      "code": "nbl",
+      "name": "South Ndebele",
+      "playlists": [
+        "iptv-org:languages/nbl"
+      ]
+    },
+    {
+      "code": "sbd",
+      "name": "Southern Samo",
+      "playlists": [
+        "iptv-org:languages/sbd"
+      ]
+    },
+    {
+      "code": "spa",
+      "name": "Spanish",
+      "playlists": [
+        "iptv-org:languages/spa"
+      ]
+    },
+    {
+      "code": "arb",
+      "name": "Standard Arabic",
+      "playlists": [
+        "iptv-org:languages/arb"
+      ]
+    },
+    {
+      "code": "sun",
+      "name": "Sundanese",
+      "playlists": [
+        "iptv-org:languages/sun"
+      ]
+    },
+    {
+      "code": "sus",
+      "name": "Susu",
+      "playlists": [
+        "iptv-org:languages/sus"
+      ]
+    },
+    {
+      "code": "swa",
+      "name": "Swahili",
+      "playlists": [
+        "iptv-org:languages/swa"
+      ]
+    },
+    {
+      "code": "ssw",
+      "name": "Swati",
+      "playlists": [
+        "iptv-org:languages/ssw"
+      ]
+    },
+    {
+      "code": "swe",
+      "name": "Swedish",
+      "playlists": [
+        "iptv-org:languages/swe"
+      ]
+    },
+    {
+      "code": "shy",
+      "name": "Tachawit",
+      "playlists": [
+        "iptv-org:languages/shy"
+      ]
+    },
+    {
+      "code": "shi",
+      "name": "Tachelhit",
+      "playlists": [
+        "iptv-org:languages/shi"
+      ]
+    },
+    {
+      "code": "tgl",
+      "name": "Tagalog",
+      "playlists": [
+        "iptv-org:languages/tgl"
+      ]
+    },
+    {
+      "code": "tgk",
+      "name": "Tajik",
+      "playlists": [
+        "iptv-org:languages/tgk"
+      ]
+    },
+    {
+      "code": "tmh",
+      "name": "Tamashek",
+      "playlists": [
+        "iptv-org:languages/tmh"
+      ]
+    },
+    {
+      "code": "taq",
+      "name": "Tamasheq",
+      "playlists": [
+        "iptv-org:languages/taq"
+      ]
+    },
+    {
+      "code": "tam",
+      "name": "Tamil",
+      "playlists": [
+        "iptv-org:languages/tam"
+      ]
+    },
+    {
+      "code": "rif",
+      "name": "Tarifit",
+      "playlists": [
+        "iptv-org:languages/rif"
+      ]
+    },
+    {
+      "code": "tat",
+      "name": "Tatar",
+      "playlists": [
+        "iptv-org:languages/tat"
+      ]
+    },
+    {
+      "code": "tel",
+      "name": "Telugu",
+      "playlists": [
+        "iptv-org:languages/tel"
+      ]
+    },
+    {
+      "code": "tha",
+      "name": "Thai",
+      "playlists": [
+        "iptv-org:languages/tha"
+      ]
+    },
+    {
+      "code": "bod",
+      "name": "Tibetan",
+      "playlists": [
+        "iptv-org:languages/bod"
+      ]
+    },
+    {
+      "code": "tig",
+      "name": "Tigre",
+      "playlists": [
+        "iptv-org:languages/tig"
+      ]
+    },
+    {
+      "code": "tir",
+      "name": "Tigrinya",
+      "playlists": [
+        "iptv-org:languages/tir"
+      ]
+    },
+    {
+      "code": "tpi",
+      "name": "Tok Pisin",
+      "playlists": [
+        "iptv-org:languages/tpi"
+      ]
+    },
+    {
+      "code": "ttj",
+      "name": "Tooro",
+      "playlists": [
+        "iptv-org:languages/ttj"
+      ]
+    },
+    {
+      "code": "tso",
+      "name": "Tsonga",
+      "playlists": [
+        "iptv-org:languages/tso"
+      ]
+    },
+    {
+      "code": "tur",
+      "name": "Turkish",
+      "playlists": [
+        "iptv-org:languages/tur"
+      ]
+    },
+    {
+      "code": "tuk",
+      "name": "Turkmen",
+      "playlists": [
+        "iptv-org:languages/tuk"
+      ]
+    },
+    {
+      "code": "uig",
+      "name": "Uighur",
+      "playlists": [
+        "iptv-org:languages/uig"
+      ]
+    },
+    {
+      "code": "ukr",
+      "name": "Ukrainian",
+      "playlists": [
+        "iptv-org:languages/ukr"
+      ]
+    },
+    {
+      "code": "urd",
+      "name": "Urdu",
+      "playlists": [
+        "iptv-org:languages/urd"
+      ]
+    },
+    {
+      "code": "uzb",
+      "name": "Uzbek",
+      "playlists": [
+        "iptv-org:languages/uzb"
+      ]
+    },
+    {
+      "code": "ven",
+      "name": "Venda",
+      "playlists": [
+        "iptv-org:languages/ven"
+      ]
+    },
+    {
+      "code": "vie",
+      "name": "Vietnamese",
+      "playlists": [
+        "iptv-org:languages/vie"
+      ]
+    },
+    {
+      "code": "svc",
+      "name": "Vincentian Creole English",
+      "playlists": [
+        "iptv-org:languages/svc"
+      ]
+    },
+    {
+      "code": "cym",
+      "name": "Welsh",
+      "playlists": [
+        "iptv-org:languages/cym"
+      ]
+    },
+    {
+      "code": "fry",
+      "name": "Western Frisian",
+      "playlists": [
+        "iptv-org:languages/fry"
+      ]
+    },
+    {
+      "code": "wol",
+      "name": "Wolof",
+      "playlists": [
+        "iptv-org:languages/wol"
+      ]
+    },
+    {
+      "code": "xho",
+      "name": "Xhosa",
+      "playlists": [
+        "iptv-org:languages/xho"
+      ]
+    },
+    {
+      "code": "sah",
+      "name": "Yakut",
+      "playlists": [
+        "iptv-org:languages/sah"
+      ]
+    },
+    {
+      "code": "yor",
+      "name": "Yoruba",
+      "playlists": [
+        "iptv-org:languages/yor"
+      ]
+    },
+    {
+      "code": "yua",
+      "name": "Yucatec Maya",
+      "playlists": [
+        "iptv-org:languages/yua"
+      ]
+    },
+    {
+      "code": "yue",
+      "name": "Yue Chinese",
+      "playlists": [
+        "iptv-org:languages/yue"
+      ]
+    },
+    {
+      "code": "dje",
+      "name": "Zarma",
+      "playlists": [
+        "iptv-org:languages/dje"
+      ]
+    },
+    {
+      "code": "zul",
+      "name": "Zulu",
+      "playlists": [
+        "iptv-org:languages/zul"
+      ]
+    },
+    {
+      "code": "undefined",
+      "name": "Undefined",
+      "playlists": [
+        "iptv-org:languages/undefined"
+      ]
+    }
+  ]
+}

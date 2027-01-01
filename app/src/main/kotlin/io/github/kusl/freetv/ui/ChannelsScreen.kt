@@ -1,35 +1,33 @@
 package io.github.kusl.freetv.ui
 
-import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -37,7 +35,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.kusl.freetv.AppContainer
 import io.github.kusl.freetv.R
-import io.github.kusl.freetv.catalog.categoryTitles
+import io.github.kusl.freetv.catalog.Catalog
+import io.github.kusl.freetv.catalog.CatalogKind
 import io.github.kusl.freetv.playlist.Channel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -48,14 +47,18 @@ fun ChannelsScreen(
     onBack: () -> Unit,
     onOpenChannel: (List<Channel>, Channel) -> Unit,
 ) {
-    val item = key.kind.find(key.code) ?: return
-    val model = viewModel { ChannelsViewModel(item, container.playlists, container.library) }
+    val item = container.catalog.find(key.kind, key.code, LocalResources.current)
+    LaunchedEffect(item == null) { if (item == null) onBack() }
+    if (item == null) return
+    val model = viewModel { ChannelsViewModel(item, container.catalog, container.playlists, container.library) }
     val state by model.state.collectAsStateWithLifecycle()
     val favorites by model.favorites.collectAsStateWithLifecycle()
+    val failures by model.failures.collectAsStateWithLifecycle()
+    var details by remember { mutableStateOf<Channel?>(null) }
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(item.title), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                title = { Text(item.title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 navigationIcon = { IconAction(R.drawable.ic_arrow_left, R.string.navigate_up, onBack) },
                 actions = {
                     CastButton(container.castAvailable)
@@ -71,7 +74,7 @@ fun ChannelsScreen(
                 onChange = model::search,
                 modifier = Modifier.padding(horizontal = 16.dp),
             )
-            CategoryFilters(state, model)
+            CategoryFilters(state, container.catalog, model)
             if (state.fromCache) {
                 Text(
                     stringResource(R.string.list_saved_copy),
@@ -86,9 +89,15 @@ fun ChannelsScreen(
                 modifier = Modifier.fillMaxSize(),
             ) {
                 when {
-                    state.rows.isNotEmpty() -> ChannelGrid(state.rows, favorites, model::toggleFavorite) { channel ->
-                        onOpenChannel(state.rows.map(ChannelRow::channel), channel)
-                    }
+                    state.rows.isNotEmpty() -> ChannelGrid(
+                        rows = state.rows,
+                        catalog = container.catalog,
+                        favorites = favorites,
+                        failures = failures,
+                        onFavorite = model::toggleFavorite,
+                        onDetails = { details = it },
+                        onOpen = { onOpenChannel(state.rows.map(ChannelRow::channel), it) },
+                    )
                     state.loading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                         CircularProgressIndicator()
                     }
@@ -114,10 +123,21 @@ fun ChannelsScreen(
             }
         }
     }
+    details?.let { channel ->
+        ChannelDetailsSheet(
+            container = container,
+            channel = channel,
+            onDismiss = { details = null },
+            onPlay = {
+                details = null
+                onOpenChannel(state.rows.map(ChannelRow::channel), channel)
+            },
+        )
+    }
 }
 
 @Composable
-private fun CategoryFilters(state: ChannelsState, model: ChannelsViewModel) {
+private fun CategoryFilters(state: ChannelsState, catalog: Catalog, model: ChannelsViewModel) {
     if (state.categories.size < 2) return
     LazyRow(
         contentPadding = PaddingValues(horizontal = 16.dp),
@@ -127,7 +147,7 @@ private fun CategoryFilters(state: ChannelsState, model: ChannelsViewModel) {
             FilterChip(
                 selected = category.id in state.selected,
                 onClick = { model.toggleCategory(category.id) },
-                label = { Text(categoryName(category)) },
+                label = { Text(categoryName(category, catalog)) },
             )
         }
     }
@@ -136,8 +156,11 @@ private fun CategoryFilters(state: ChannelsState, model: ChannelsViewModel) {
 @Composable
 private fun ChannelGrid(
     rows: List<ChannelRow>,
+    catalog: Catalog,
     favorites: Set<String>,
+    failures: Set<String>,
     onFavorite: (Channel) -> Unit,
+    onDetails: (Channel) -> Unit,
     onOpen: (Channel) -> Unit,
 ) {
     LazyVerticalGrid(
@@ -146,56 +169,38 @@ private fun ChannelGrid(
         contentPadding = PaddingValues(bottom = 16.dp),
     ) {
         itemsIndexed(rows) { _, row ->
-            val channel = row.channel
-            val favorite = channel.url in favorites
-            ListItem(
-                onClick = { onOpen(channel) },
-                leadingContent = { ChannelLogo(channel.logo, 56.dp) },
-                content = { Text(row.label.title, maxLines = 2, overflow = TextOverflow.Ellipsis) },
-                supportingContent = { ChannelBadges(row) },
-                trailingContent = {
-                    if (favorite) {
-                        IconAction(R.drawable.ic_favorite_filled, R.string.remove_favorite, { onFavorite(channel) })
-                    } else {
-                        IconAction(R.drawable.ic_favorite, R.string.add_favorite, { onFavorite(channel) })
-                    }
-                },
+            ChannelItem(
+                channel = row.channel,
+                favorite = row.channel.url in favorites,
+                onOpen = { onOpen(row.channel) },
+                onDetails = { onDetails(row.channel) },
+                onFavorite = { onFavorite(row.channel) },
+                title = row.label.title,
+                supporting = { ChannelBadges(row, catalog, failed = row.channel.url in failures) },
             )
         }
     }
 }
 
 @Composable
-private fun ChannelBadges(row: ChannelRow) {
-    FlowRow(
-        modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
+private fun ChannelBadges(row: ChannelRow, catalog: Catalog, failed: Boolean) {
+    BadgeRow {
         val colors = MaterialTheme.colorScheme
+        if (failed) Badge(R.string.channel_did_not_play, colors.errorContainer)
         row.label.resolution?.let { Badge(it, colors.primaryContainer) }
-        row.categories.forEach { Badge(categoryName(it), colors.secondaryContainer) }
+        row.categories.forEach { Badge(categoryName(it, catalog), colors.secondaryContainer) }
         if (row.label.geoBlocked) Badge(R.string.channel_geo_blocked, colors.errorContainer)
         if (row.label.notAlwaysOn) Badge(R.string.channel_not_always_on, colors.tertiaryContainer)
-        if (row.channel.provider != "iptv-org") Badge(R.string.channel_unverified, colors.surfaceVariant)
+        if (!catalog.isVerified(row.channel.provider)) Badge(R.string.channel_unverified, colors.surfaceVariant)
     }
 }
 
 @Composable
-private fun Badge(@StringRes text: Int, color: Color) = Badge(stringResource(text), color)
-
-@Composable
-private fun Badge(text: String, color: Color) {
-    Surface(color = color, shape = RoundedCornerShape(6.dp)) {
-        Text(
-            text,
-            Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
-            style = MaterialTheme.typography.labelSmall,
-            maxLines = 1,
-        )
+private fun categoryName(category: ChannelCategory, catalog: Catalog): String {
+    val resources = LocalResources.current
+    return if (catalog.isCategory(category.id)) {
+        catalog.title(CatalogKind.Category, category.id, resources)
+    } else {
+        category.name
     }
 }
-
-@Composable
-private fun categoryName(category: ChannelCategory): String =
-    categoryTitles[category.id]?.let { stringResource(it) } ?: category.name

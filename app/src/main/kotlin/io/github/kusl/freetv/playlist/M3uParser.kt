@@ -73,6 +73,7 @@ object M3uParser {
                 provider = provider,
                 playlist = playlist,
                 categories = values["group-title"].orEmpty().split(';').map(String::trim).filter(String::isNotEmpty),
+                id = values["tvg-id"].orEmpty().takeIf(channelIdPattern::matches).orEmpty(),
             )
         }
 

@@ -1,5 +1,7 @@
 package io.github.kusl.freetv.data
 
+import androidx.room3.AutoMigration
+import androidx.room3.ColumnInfo
 import androidx.room3.Dao
 import androidx.room3.Database
 import androidx.room3.Entity
@@ -21,6 +23,21 @@ data class Favorite(
     val provider: String,
     val playlist: String,
     val addedAt: Long,
+    @ColumnInfo(defaultValue = "") val channelId: String = "",
+)
+
+@Entity(tableName = "recent_channels")
+data class RecentChannel(
+    @PrimaryKey val url: String,
+    val name: String,
+    val logo: String,
+    val headers: String,
+    val mimeType: String,
+    val provider: String,
+    val playlist: String,
+    val channelId: String,
+    val playedAt: Long,
+    val problem: String? = null,
 )
 
 @Entity(tableName = "custom_links")
@@ -42,8 +59,18 @@ interface LibraryDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun addFavorites(favorites: List<Favorite>)
 
-    @Query("UPDATE favorites SET logo = :logo, headers = :headers, mimeType = :mimeType WHERE url = :url")
-    suspend fun refreshFavorite(url: String, logo: String, headers: String, mimeType: String)
+    @Query(
+        "UPDATE OR REPLACE favorites SET url = :newUrl, logo = :logo, headers = :headers, mimeType = :mimeType, " +
+            "channelId = :channelId WHERE url = :url",
+    )
+    suspend fun refreshFavorite(
+        url: String,
+        newUrl: String,
+        logo: String,
+        headers: String,
+        mimeType: String,
+        channelId: String,
+    )
 
     @Query("DELETE FROM favorites WHERE url = :url")
     suspend fun removeFavorite(url: String)
@@ -63,6 +90,27 @@ interface LibraryDao {
     @Query("DELETE FROM custom_links")
     suspend fun clearCustomLinks()
 
+    @Query("SELECT * FROM recent_channels ORDER BY playedAt DESC LIMIT $RECENT_CHANNELS")
+    fun recentChannels(): Flow<List<RecentChannel>>
+
+    @Upsert
+    suspend fun saveRecentChannel(channel: RecentChannel)
+
+    @Query("UPDATE recent_channels SET problem = :problem WHERE url = :url")
+    suspend fun setProblem(url: String, problem: String?)
+
+    @Query("DELETE FROM recent_channels WHERE url = :url")
+    suspend fun removeRecentChannel(url: String)
+
+    @Query(
+        "DELETE FROM recent_channels WHERE url NOT IN " +
+            "(SELECT url FROM recent_channels ORDER BY playedAt DESC LIMIT $RECENT_CHANNELS)",
+    )
+    suspend fun trimRecentChannels()
+
+    @Query("DELETE FROM recent_channels")
+    suspend fun clearRecentChannels()
+
     @Query("SELECT url FROM relayed_streams")
     suspend fun relayedStreams(): List<String>
 
@@ -70,7 +118,13 @@ interface LibraryDao {
     suspend fun addRelayedStream(stream: RelayedStream)
 }
 
-@Database(entities = [Favorite::class, CustomLink::class, RelayedStream::class], version = 1)
+private const val RECENT_CHANNELS = 100
+
+@Database(
+    entities = [Favorite::class, CustomLink::class, RelayedStream::class, RecentChannel::class],
+    version = 2,
+    autoMigrations = [AutoMigration(from = 1, to = 2)],
+)
 abstract class FreeTvDatabase : RoomDatabase() {
     abstract fun library(): LibraryDao
 }

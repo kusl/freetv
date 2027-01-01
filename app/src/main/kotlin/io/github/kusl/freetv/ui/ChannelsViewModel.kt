@@ -2,15 +2,14 @@ package io.github.kusl.freetv.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import io.github.kusl.freetv.catalog.Catalog
 import io.github.kusl.freetv.catalog.CatalogItem
 import io.github.kusl.freetv.catalog.CatalogKind
-import io.github.kusl.freetv.catalog.categoryTitles
 import io.github.kusl.freetv.data.LibraryRepository
 import io.github.kusl.freetv.playlist.Channel
 import io.github.kusl.freetv.playlist.ChannelLabel
 import io.github.kusl.freetv.playlist.PlaylistRepository
 import io.github.kusl.freetv.playlist.channelLabel
-import io.github.kusl.freetv.playlist.playlistSources
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -46,6 +45,7 @@ data class ChannelsState(
 
 class ChannelsViewModel(
     private val item: CatalogItem,
+    private val catalog: Catalog,
     private val playlists: PlaylistRepository,
     private val library: LibraryRepository,
     dispatcher: CoroutineDispatcher = Dispatchers.Default,
@@ -70,7 +70,7 @@ class ChannelsViewModel(
             },
             total = loaded.rows.size,
             categories = loaded.rows.flatMap(ChannelRow::categories).distinctBy(ChannelCategory::id)
-                .sortedWith(compareBy({ it.id !in categoryTitles }, ChannelCategory::id)),
+                .sortedWith(compareBy({ !catalog.isCategory(it.id) }, ChannelCategory::id)),
             selected = selected,
             query = query,
             offline = loaded.offline,
@@ -80,6 +80,9 @@ class ChannelsViewModel(
 
     val favorites: StateFlow<Set<String>> = library.favorites
         .map { channels -> channels.mapTo(mutableSetOf(), Channel::url) }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptySet())
+
+    val failures: StateFlow<Set<String>> = library.recentFailures
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptySet())
 
     init {
@@ -108,7 +111,7 @@ class ChannelsViewModel(
     private fun load(refresh: Boolean) {
         loaded.update { it.copy(loading = true) }
         viewModelScope.launch {
-            val sources = playlistSources(item)
+            val sources = item.playlists
             val result = playlists.load(sources, refresh)
             loaded.value = Loaded(
                 loading = false,
@@ -116,7 +119,7 @@ class ChannelsViewModel(
                 offline = result.failed == sources.size,
                 fromCache = result.fromCache,
             )
-            library.refreshFavorites(result.channels)
+            if (!result.fromCache) library.refreshFavorites(result.channels)
         }
     }
 
@@ -126,7 +129,7 @@ class ChannelsViewModel(
         return ChannelRow(
             channel = channel,
             label = label,
-            categories = channel.categories.takeUnless { channel.provider == "free-tv" }.orEmpty()
+            categories = channel.categories.takeIf { catalog.hasCategories(channel.provider) }.orEmpty()
                 .ifEmpty { listOfNotNull(fallback) }
                 .map { ChannelCategory(it.lowercase(Locale.ROOT), it) }
                 .distinctBy(ChannelCategory::id),

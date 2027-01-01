@@ -19,11 +19,13 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -34,32 +36,34 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.github.kusl.freetv.AppContainer
 import io.github.kusl.freetv.R
 import io.github.kusl.freetv.data.CustomLink
 import io.github.kusl.freetv.data.LibraryRepository
+import io.github.kusl.freetv.data.WatchedChannel
 import io.github.kusl.freetv.log.AppLog
+import io.github.kusl.freetv.log.fileTimestamp
 import io.github.kusl.freetv.playlist.Channel
-import io.github.kusl.freetv.playlist.channelLabel
 import io.github.kusl.freetv.playlist.webPlaybackUrl
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import java.io.IOException
-import java.time.LocalDateTime
-import java.time.format.DateTimeFormatter
 
 @Composable
 fun FavoritesTab(
-    library: LibraryRepository,
+    container: AppContainer,
     snackbar: SnackbarHostState,
     onOpen: (List<Channel>, Channel) -> Unit,
 ) {
+    val library = container.library
     val channels by library.favorites.collectAsStateWithLifecycle(null)
+    val failures by library.recentFailures.collectAsStateWithLifecycle(emptySet())
     val scope = rememberCoroutineScope()
+    LaunchedEffect(Unit) { container.checkFavorites() }
     val loaded = channels ?: return
     Column {
         BackupBar(
@@ -75,30 +79,95 @@ fun FavoritesTab(
             Message(R.drawable.ic_favorite, stringResource(R.string.favorites_empty))
             return@Column
         }
-        LazyVerticalGrid(
-            columns = GridCells.Adaptive(320.dp),
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(bottom = 16.dp),
-        ) {
-            items(loaded, key = Channel::url) { channel ->
-                ListItem(
-                    onClick = { onOpen(loaded, channel) },
-                    leadingContent = { ChannelLogo(channel.logo, 56.dp) },
-                    content = {
-                        Text(channelLabel(channel.name).title, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                    },
-                    trailingContent = {
-                        IconAction(
-                            R.drawable.ic_favorite_filled,
-                            R.string.remove_favorite,
-                            { scope.launch { library.removeFavorite(channel) } },
-                        )
-                    },
-                )
-            }
+        LibraryGrid(container, loaded, onOpen) { channel, onDetails ->
+            ChannelItem(
+                channel = channel,
+                favorite = true,
+                onOpen = { onOpen(loaded, channel) },
+                onDetails = onDetails,
+                onFavorite = { scope.launch { library.removeFavorite(channel) } },
+                supporting = if (channel.url in failures) {
+                    { FailureBadge() }
+                } else {
+                    null
+                },
+            )
         }
     }
 }
+
+@Composable
+fun RecentTab(container: AppContainer, onOpen: (List<Channel>, Channel) -> Unit) {
+    val library = container.library
+    val watched by library.recent.collectAsStateWithLifecycle(null)
+    val favorites by library.favorites.collectAsStateWithLifecycle(emptyList())
+    val scope = rememberCoroutineScope()
+    var confirmClear by rememberSaveable { mutableStateOf(false) }
+    val loaded = watched ?: return
+    if (loaded.isEmpty()) {
+        Message(R.drawable.ic_history, stringResource(R.string.recent_empty))
+        return
+    }
+    val channels = loaded.map(WatchedChannel::channel)
+    Column {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), Arrangement.End) {
+            IconAction(R.drawable.ic_delete, R.string.btDelete, { confirmClear = true })
+        }
+        LibraryGrid(container, channels, onOpen) { channel, onDetails ->
+            val entry = loaded.first { it.channel.url == channel.url }
+            val favorite = favorites.any { it.url == channel.url }
+            ChannelItem(
+                channel = channel,
+                favorite = favorite,
+                onOpen = { onOpen(channels, channel) },
+                onDetails = onDetails,
+                onFavorite = {
+                    scope.launch { if (favorite) library.removeFavorite(channel) else library.addFavorite(channel) }
+                },
+                supporting = {
+                    Column {
+                        Text(relativeTime(entry.playedAt))
+                        if (entry.problem != null) FailureBadge()
+                    }
+                },
+            )
+        }
+    }
+    if (confirmClear) {
+        ConfirmDialog(R.string.deleteText, { scope.launch { library.clearRecent() } }, { confirmClear = false })
+    }
+}
+
+@Composable
+private fun LibraryGrid(
+    container: AppContainer,
+    channels: List<Channel>,
+    onOpen: (List<Channel>, Channel) -> Unit,
+    item: @Composable (Channel, () -> Unit) -> Unit,
+) {
+    var details by remember { mutableStateOf<Channel?>(null) }
+    LazyVerticalGrid(
+        columns = GridCells.Adaptive(320.dp),
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(bottom = 16.dp),
+    ) {
+        items(channels, key = Channel::url) { channel -> item(channel) { details = channel } }
+    }
+    details?.let { channel ->
+        ChannelDetailsSheet(
+            container = container,
+            channel = channel,
+            onDismiss = { details = null },
+            onPlay = {
+                details = null
+                onOpen(channels, channel)
+            },
+        )
+    }
+}
+
+@Composable
+private fun FailureBadge() = BadgeRow { Badge(R.string.channel_did_not_play, MaterialTheme.colorScheme.errorContainer) }
 
 @Composable
 fun LinksTab(
@@ -244,7 +313,7 @@ private fun BackupBar(
                 AppLog.warn("Backup", "$table backup failed", error)
                 failed
             } catch (error: IllegalArgumentException) {
-                AppLog.warn("Backup", "$table backup was rejected", error)
+                AppLog.warn("Backup", "$table backup was rejected: ${error.message}")
                 failed
             }
             snackbar.showSnackbar(message)
@@ -269,7 +338,7 @@ private fun BackupBar(
         IconAction(
             R.drawable.ic_export,
             R.string.btExport,
-            { exporter.launch("Database_FREETV_${table}_${LocalDateTime.now().format(fileTime)}.csv") },
+            { exporter.launch("Database_FREETV_${table}_${fileTimestamp()}.csv") },
             enabled = hasEntries,
         )
         IconAction(R.drawable.ic_delete, R.string.btDelete, { confirmClear = true }, enabled = hasEntries)
@@ -295,4 +364,3 @@ private suspend fun Context.readText(uri: Uri): String = withContext(Dispatchers
 }
 
 private const val MAX_BACKUP_BYTES = 16 * 1024 * 1024
-private val fileTime = DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss")

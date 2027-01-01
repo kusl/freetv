@@ -1,6 +1,10 @@
 package io.github.kusl.freetv
 
 import io.github.kusl.freetv.log.AppLog
+import io.github.kusl.freetv.log.LogLevel
+import io.github.kusl.freetv.log.describeError
+import io.github.kusl.freetv.log.logEntries
+import io.github.kusl.freetv.log.logFileName
 import io.github.kusl.freetv.log.redactUrls
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -11,6 +15,8 @@ import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import java.io.IOException
+import java.net.UnknownHostException
+import java.time.LocalDateTime
 
 @RunWith(RobolectricTestRunner::class)
 class AppLogTest {
@@ -36,6 +42,26 @@ class AppLogTest {
         assertFalse("token" in log)
         AppLog.clear()
         assertEquals("", AppLog.read())
+    }
+
+    @Test
+    fun keepsExpectedErrorsOnOneLine() {
+        val error = IOException("failed", UnknownHostException("example.com"))
+        assertEquals(" - IOException, caused by UnknownHostException example.com", describeError(error))
+        assertTrue("\tat " in describeError(IOException("failed", IllegalStateException("bug"))))
+        assertTrue("\tat " in describeError(IllegalStateException("bug")))
+    }
+
+    @Test
+    fun keepsTracesWithTheirEntry() {
+        val entries = logEntries("2027-01-01T10:00 I App: one\n2027-01-01T10:01 E App: two\n\tat three\n")
+        assertEquals(listOf(LogLevel.Info, LogLevel.Error), entries.map { it.level })
+        assertEquals("2027-01-01T10:01 E App: two\n\tat three", entries.last().text)
+    }
+
+    @Test
+    fun namesExportsAfterTheTime() {
+        assertEquals("freetv-log-2027-01-02_03-04-05.txt", logFileName(LocalDateTime.of(2027, 1, 2, 3, 4, 5)))
     }
 
     @Test

@@ -16,6 +16,9 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Test the data tools
+        run: python3 -m unittest discover -s tools
+
       - uses: actions/setup-java@v6.3.0
         with:
           distribution: temurin
